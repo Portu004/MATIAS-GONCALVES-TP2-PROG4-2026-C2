@@ -1,0 +1,62 @@
+$bg-color: #F0F4F8;
+$text-color: #1C2541;
+$secondary-color: #ABC4FF;
+$accent-color: #4CC9F0;
+
+.login-background {
+  background-color: $bg-color;
+  font-family: 'Inter', sans-serif;
+}
+
+.register-card {
+  background-color: #ffffff;
+  border: 1px solid rgba($secondary-color, 0.4);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 700px; /* Más ancha que el login para las dos columnas */
+  color: $text-color;
+  box-shadow: 0 10px 30px rgba(28, 37, 65, 0.08) !important;
+}
+
+.title-color { color: $text-color; }
+.text-muted-custom { color: lighten($text-color, 25%); }
+
+.custom-input {
+  background-color: $bg-color;
+  border: 1px solid $secondary-color;
+  color: $text-color;
+  border-radius: 8px;
+
+  &:focus {
+    background-color: #ffffff;
+    border-color: $accent-color;
+    box-shadow: 0 0 0 0.25rem rgba($accent-color, 0.25);
+    color: $text-color;
+  }
+}
+
+.btn-custom-primary {
+  background-color: $text-color;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $accent-color;
+    color: $text-color;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($accent-color, 0.4);
+  }
+}
+
+.link-secondary-custom {
+  color: $text-color;
+  transition: color 0.3s ease;
+  &:hover { color: $accent-color; }
+}
+
+.invalid-feedback {
+  color: #d90429;
+  font-weight: 500;
+}

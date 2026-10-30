@@ -1,0 +1,15 @@
+<div class="modal-backdrop-custom">
+  <div class="modal-card">
+    <h3>Aviso</h3>
+    <p>{{ mensaje }}</p>
+    <div class="botones-container">
+      <button class="btn-cancelar" (click)="responder(false)">
+        Cancelar
+      </button>
+      
+      <button class="btn-confirmar" (click)="responder(true)">
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>
