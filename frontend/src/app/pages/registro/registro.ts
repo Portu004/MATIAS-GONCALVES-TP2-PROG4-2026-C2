@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
+import { AuthService } from '../../services/auth';
 
 // validador personalizado para que las contraseñas coincidan
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
@@ -24,8 +25,13 @@ export class RegistroComponent {
   imagenSeleccionada: File | null = null;
   mostrarModal: boolean = false;
   mensajeModal: string = '';
+  registroExitoso: boolean = false; 
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(
+    private fb: FormBuilder, 
+    private router: Router,
+    private authService: AuthService 
+  ) {
     this.registroForm = this.fb.group({
       nombre: ['', Validators.required],
       apellido: ['', Validators.required],
@@ -35,7 +41,7 @@ export class RegistroComponent {
       repetirContrasena: ['', Validators.required],
       fechaNacimiento: ['', Validators.required],
       descripcionBreve: ['', Validators.required],
-      imagenPerfil: [null] 
+      imagenPerfil: [null]
     }, { validators: passwordMatchValidator });
   }
 
@@ -50,17 +56,33 @@ export class RegistroComponent {
       this.registroForm.markAllAsTouched();
       this.mensajeModal = 'Por favor, completa correctamente todos los campos obligatorios.';
       this.mostrarModal = true;
+      this.registroExitoso = false;
       return;
     }
     
-    // Acá voy a conectar con NestJS. Por ahora simulamos éxito.
-    this.mensajeModal = '¡Registro exitoso! Redirigiendo al login...';
-    this.mostrarModal = true;
+    // envio los datos completos, incluyendo repetirContrasena
+    const datosParaBackend = this.registroForm.value;
+
+    this.authService.registro(datosParaBackend).subscribe({
+      next: (respuesta) => {
+        this.registroExitoso = true;
+        this.mensajeModal = '¡Registro exitoso! Redirigiendo al login...';
+        this.mostrarModal = true;
+        this.registroForm.reset();
+      },
+      error: (error) => {
+        console.error('Error del backend:', error);
+        this.registroExitoso = false;
+        this.mensajeModal = 'Hubo un error al registrarte. Verifica los datos ingresados.';
+        this.mostrarModal = true;
+      }
+    });
   }
 
   manejarRespuestaModal(confirmado: boolean) {
     this.mostrarModal = false;
-    if (this.registroForm.valid) {
+    // solo redirigo al login si el registro fue exitoso por backend
+    if (this.registroExitoso) {
       this.router.navigate(['/login']);
     }
   }

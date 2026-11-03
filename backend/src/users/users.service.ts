@@ -7,6 +7,7 @@ import { User, UserDocument } from './schemas/user.schema.js';
 export class UsersService {
   constructor(@InjectModel(User.name) private readonly userModel: Model<UserDocument>) {}
 
+
   async create(userData: any): Promise<UserDocument> {
     const newUser = new this.userModel(userData);
     return newUser.save();
