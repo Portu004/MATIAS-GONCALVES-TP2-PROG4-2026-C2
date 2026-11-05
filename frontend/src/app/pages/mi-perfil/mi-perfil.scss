@@ -1,0 +1,193 @@
+.profile-container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* --- Cabecera del Perfil --- */
+.profile-header-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden; /* Para que la portada no se salga de los bordes redondeados */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.5rem;
+
+  .cover-photo {
+    height: 160px;
+    /* Degradado usando tu paleta de colores */
+    background: linear-gradient(135deg, #1C2541 0%, #4CC9F0 100%);
+  }
+
+  .profile-details {
+    padding: 0 1.5rem 1.5rem;
+    position: relative;
+  }
+
+  .avatar-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: -50px; /* Sube la foto para que pise mitad y mitad la portada */
+    margin-bottom: 1rem;
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white; /* Borde blanco para separarla del fondo */
+      background-color: #ABC4FF;
+      object-fit: cover;
+    }
+
+    .btn-edit {
+      background: transparent;
+      color: #1C2541;
+      border: 1px solid #a0aabf;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba(171, 196, 255, 0.1);
+        border-color: #1C2541;
+      }
+    }
+  }
+
+  .user-names {
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      color: #1C2541;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .username {
+      color: #8fa0b5;
+      font-size: 1rem;
+    }
+  }
+
+  .bio {
+    color: #1C2541;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .stats {
+    display: flex;
+    gap: 1.5rem;
+    color: #8fa0b5;
+    font-size: 1rem;
+
+    strong {
+      color: #1C2541;
+    }
+  }
+}
+
+/* --- Pestañas --- */
+.profile-tabs {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+
+  .tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #8fa0b5;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+
+    &:hover {
+      background: rgba(171, 196, 255, 0.05);
+    }
+
+    &.active {
+      color: #1C2541;
+      border-bottom-color: #4CC9F0; /* Subrayado celeste */
+    }
+  }
+}
+
+/* --- Tarjeta de Publicación (Mismo estilo que el Feed) --- */
+.post-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .post-header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+
+      strong { color: #1C2541; font-size: 1.1rem; }
+      span { color: #8fa0b5; font-size: 0.9rem; }
+    }
+  }
+
+  .post-content {
+    color: #1C2541;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-footer {
+    display: flex;
+    justify-content: space-between;
+    max-width: 80%;
+    border-top: 1px solid #F0F4F8;
+    padding-top: 1rem;
+
+    .interaction-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      color: #8fa0b5;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      .material-symbols-outlined { font-size: 1.3rem; }
+
+      &.heart-btn:hover { color: #ff4b4b; }
+      &.comment-btn:hover { color: #4CC9F0; }
+      &.share-btn:hover { color: #1C2541; }
+    }
+  }
+}

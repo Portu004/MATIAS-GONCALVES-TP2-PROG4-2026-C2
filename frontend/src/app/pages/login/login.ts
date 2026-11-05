@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,7 @@ export class LoginComponent {
   mostrarModal: boolean = false;
   mensajeModal: string = '';
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router, private authService: AuthService) {
     this.loginForm = this.fb.group({
       identificador: ['', Validators.required],
       contrasena: ['', [
@@ -24,20 +25,29 @@ export class LoginComponent {
     });
   }
 
-  onSubmit() {
+onSubmit() {
     if (this.loginForm.invalid) {
-      // Marcamos todos los campos como tocados para que salten los textos rojos de Bootstrap
       this.loginForm.markAllAsTouched();
-      this.mensajeModal = 'Por favor, completa correctamente los campos antes de ingresar.';
-      this.mostrarModal = true;
       return;
     }
 
-    // Acá irá la llamada al AuthService. Por ahora simulamos que todo está bien.
-    console.log('Formulario válido:', this.loginForm.value);
+    const credenciales = this.loginForm.value;
+
+    this.authService.login(credenciales).subscribe({
+      next: (usuarioAtenticado) => {
+        // si el backend responde, lo mandamos derecho al muro de Orbit
+        console.log('Login exitoso', usuarioAtenticado);
+        this.router.navigate(['/publicaciones']);
+      },
+      error: (error) => {
+        console.error('Error al iniciar sesión:', error);
+        this.mensajeModal = 'Usuario o contraseña incorrectos.';
+      }
+    });
   }
 
+
   manejarRespuestaModal(confirmado: boolean) {
-    this.mostrarModal = false; // Cerramos el modal sea cual sea la respuesta
+    this.mostrarModal = false; // cierro el modal sea cual sea la respuesta
   }
 }

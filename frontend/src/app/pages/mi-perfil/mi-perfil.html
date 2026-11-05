@@ -1,1 +1,70 @@
-<p>mi-perfil works!</p>
+<div class="profile-container">
+  
+  <!-- Tarjeta principal de información del usuario -->
+  <section class="profile-header-card">
+    <!-- Banner de fondo -->
+    <div class="cover-photo"></div>
+    
+    <div class="profile-details">
+      <!-- Foto y botón de editar -->
+      <div class="avatar-wrapper">
+        <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="profile-avatar">
+        <button class="btn-edit">Editar Perfil</button>
+      </div>
+
+      <!-- Nombres -->
+      <div class="user-names">
+        <h2>Matías Goncalves</h2>
+        <span class="username">@mati.test</span>
+      </div>
+
+      <!-- Biografía -->
+      <p class="bio">
+        Desarrollador Full Stack | Estudiante en UTN 💻<br>
+        Creador de Orbit 🚀
+      </p>
+
+      <!-- Estadísticas -->
+      <div class="stats">
+        <span><strong>142</strong> Siguiendo</span>
+        <span><strong>10.5K</strong> Seguidores</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pestañas de navegación interna del perfil -->
+  <div class="profile-tabs">
+    <button class="tab-btn active">Publicaciones</button>
+    <button class="tab-btn">Me gusta</button>
+  </div>
+
+  <!-- Feed de publicaciones propias (reutilizamos el estilo) -->
+  <article class="post-card">
+    <div class="post-header">
+      <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="user-avatar">
+      <div class="user-info">
+        <strong>Matías Goncalves</strong>
+        <span>@mati.test · 24 de Oct</span>
+      </div>
+    </div>
+    
+    <div class="post-content">
+      <p>Probando la nueva interfaz de perfil de Orbit. ¡El maquetado está quedando re bien! </p>
+    </div>
+    
+    <div class="post-footer">
+      <button class="interaction-btn heart-btn">
+        <span class="material-symbols-outlined">favorite</span>
+        <span>45</span>
+      </button>
+      <button class="interaction-btn comment-btn">
+        <span class="material-symbols-outlined">chat_bubble</span>
+        <span>5</span>
+      </button>
+      <button class="interaction-btn share-btn">
+        <span class="material-symbols-outlined">share</span>
+      </button>
+    </div>
+  </article>
+
+</div>

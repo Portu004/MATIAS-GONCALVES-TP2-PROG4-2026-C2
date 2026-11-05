@@ -13,7 +13,7 @@ export class AuthService {
       throw new BadRequestException('Las contraseñas no coinciden');
     }
 
-    // Sprint 1: Contraseña encriptada
+    // sprint 1: contraseña encriptada
     const hashedPassword = await bcrypt.hash(dto.contrasena, 10);
     const { repetirContrasena, ...userData } = dto;
     
@@ -29,12 +29,12 @@ export class AuthService {
   async login(dto: LoginDto) {
     const user = await this.usersService.findByUsernameOrEmail(dto.identificador);
 
-    // Sprint 1: Encriptar para confirmar
+    // sprint 1: encriptar para confirmar
     if (!user || !(await bcrypt.compare(dto.contrasena, user.contrasena))) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
-    // Sprint 1: Solo devolver todos los datos del usuario
+    // sprint 1: solo devuelvo todos los datos del usuario
     return user; 
   }
 }

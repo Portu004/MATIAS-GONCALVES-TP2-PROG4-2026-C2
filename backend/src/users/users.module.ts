@@ -8,6 +8,6 @@ import { User, UserSchema } from './schemas/user.schema.js';
     MongooseModule.forFeature([{ name: User.name, schema: UserSchema }])
   ],
   providers: [UsersService],
-  exports: [UsersService] // Lo exportamos para poder usarlo en el AuthModule
+  exports: [UsersService] // lo exporto para poder usarlo en el AuthModule
 })
 export class UsersModule {}
