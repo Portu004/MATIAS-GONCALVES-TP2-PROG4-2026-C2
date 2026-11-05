@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 providedIn: 'root'
 })
 export class AuthService {
-private apiUrl = 'https://matias-goncalves-tp2-prog4-2026-c2.onrender.com';
+private apiUrl = 'https://matias-goncalves-tp2-prog4-2026-c2.onrender.com/auth';
 
 constructor(private http: HttpClient) {}
 
