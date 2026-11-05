@@ -1,0 +1,89 @@
+<div class="login-background d-flex justify-content-center align-items-center min-vh-100 py-5">
+  <div class="card register-card p-4 shadow-lg">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold title-color">Crear Cuenta</h2>
+      <p class="text-muted-custom">Únete a nuestra red social</p>
+    </div>
+
+    <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- Nombre y Apellido -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control custom-input" formControlName="nombre"
+                 [class.is-invalid]="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Apellido</label>
+          <input type="text" class="form-control custom-input" formControlName="apellido"
+                 [class.is-invalid]="registroForm.get('apellido')?.invalid && registroForm.get('apellido')?.touched">
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Correo y Usuario -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Correo Electrónico</label>
+          <input type="email" class="form-control custom-input" formControlName="correo"
+                 [class.is-invalid]="registroForm.get('correo')?.invalid && registroForm.get('correo')?.touched">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre de Usuario</label>
+          <input type="text" class="form-control custom-input" formControlName="nombreUsuario"
+                 [class.is-invalid]="registroForm.get('nombreUsuario')?.invalid && registroForm.get('nombreUsuario')?.touched">
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Contraseñas -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-control custom-input" formControlName="contrasena"
+                 [class.is-invalid]="registroForm.get('contrasena')?.invalid && registroForm.get('contrasena')?.touched">
+          @if (registroForm.get('contrasena')?.errors?.['pattern'] && registroForm.get('contrasena')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Mínimo 8 caracteres, 1 mayúscula y 1 número.</div>
+          }
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Repetir Contraseña</label>
+          <input type="password" class="form-control custom-input" formControlName="repetirContrasena"
+                 [class.is-invalid]="registroForm.hasError('passwordsMismatch') && registroForm.get('repetirContrasena')?.touched">
+          @if (registroForm.hasError('passwordsMismatch') && registroForm.get('repetirContrasena')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Las contraseñas no coinciden.</div>
+          }
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Nacimiento e Imagen -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Fecha de Nacimiento</label>
+          <input type="date" class="form-control custom-input" formControlName="fechaNacimiento"
+                 [class.is-invalid]="registroForm.get('fechaNacimiento')?.invalid && registroForm.get('fechaNacimiento')?.touched">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Imagen de Perfil</label>
+          <input type="file" class="form-control custom-input" (change)="onFileChange($event)" accept="image/*">
+        </div>
+      </div>
+
+      <!-- Descripción Breve -->
+      <div class="mb-4">
+        <label class="form-label">Descripción Breve</label>
+        <textarea class="form-control custom-input" rows="2" formControlName="descripcionBreve"
+                  [class.is-invalid]="registroForm.get('descripcionBreve')?.invalid && registroForm.get('descripcionBreve')?.touched"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-custom-primary w-100 fw-bold py-2 mt-2">Registrarse</button>
+
+      <div class="text-center mt-3">
+        <span class="text-muted-custom">¿Ya tienes cuenta? </span>
+        <a href="/login" class="link-secondary-custom text-decoration-none fw-bold">Inicia Sesión</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+@if (mostrarModal) {
+  <app-confirm-modal [mensaje]="mensajeModal" (respuesta)="manejarRespuestaModal($event)"></app-confirm-modal>
+}

@@ -1,0 +1,117 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 80px; /* Ancho inicial colapsado */
+  background-color: #030303;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  z-index: 1000;
+  border-right: 1px solid rgba(171, 196, 255, 0.1);
+}
+
+.sidebar:hover {
+  width: 190px;
+}
+
+/* --- Marca / Logo --- */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  margin-bottom: 3rem;
+  white-space: nowrap;
+  color: #F0F4F8;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  min-width: 32px; 
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-left: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* --- Menú --- */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.sidebar-menu li {
+  width: 100%;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: #F0F4F8;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-radius: 8px;
+  margin: 0 0.5rem;
+
+  &:hover {
+    background-color: rgba(171, 196, 255, 0.1);
+  }
+
+  &.active {
+    font-weight: 600;
+    color: #4CC9F0;
+  }
+}
+
+.material-symbols-outlined {
+  font-size: 1.8rem;
+  min-width: 32px;
+}
+
+.menu-text {
+  margin-left: 1rem;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar:hover .brand-text,
+.sidebar:hover .menu-text {
+  opacity: 1;
+  transition-delay: 0.1s; 
+}
+
+.spacer {
+  flex-grow: 1; 
+}
+
+.btn-salir {
+  color: #ABC4FF !important;
+  
+  &:hover {
+    color: #ff6b6b !important; 
+    background-color: rgba(255, 107, 107, 0.1) !important;
+  }
+}
+
+.logo-image {
+  width: 36px;
+  height: 36px;
+  min-width: 36px; 
+  object-fit: contain;
+  border-radius: 8px; 
+}

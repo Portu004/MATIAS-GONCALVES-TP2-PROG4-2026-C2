@@ -1,0 +1,59 @@
+<div class="feed-container">
+  <!-- Encabezado -->
+  <header class="feed-header">
+    <h2>Inicio</h2>
+  </header>
+
+  <!-- caja para crear una nueva publicacion -->
+  <div class="create-post-card">
+    <div class="avatar-placeholder">
+      <span class="material-symbols-outlined">account_circle</span>
+    </div>
+    <div class="post-input-area">
+      <textarea placeholder="¿Qué está pasando en tu órbita?"></textarea>
+      
+      <div class="post-actions">
+        <div class="media-buttons">
+          <button class="icon-btn" title="Subir imagen">
+            <span class="material-symbols-outlined">image</span>
+          </button>
+          <button class="icon-btn" title="Añadir emoji">
+            <span class="material-symbols-outlined">mood</span>
+          </button>
+        </div>
+        <button class="btn-publicar">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- tarjeta de una publicacion (Simulada por ahora) -->
+  <article class="post-card">
+    <div class="post-header">
+      <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="user-avatar">
+      <div class="user-info">
+        <strong>Matías Goncalves</strong>
+        <span>@mati.test · Hace 2 horas</span>
+      </div>
+    </div>
+    
+    <div class="post-content">
+      <p>¡Bienvenidos a Orbit! Terminando la configuración del frontend y la barra lateral. Ya estamos conectados a MongoDB Atlas.</p>
+    </div>
+    
+    <div class="post-footer">
+      <button class="interaction-btn heart-btn">
+        <span class="material-symbols-outlined">favorite</span>
+        <span>12</span>
+      </button>
+      <button class="interaction-btn comment-btn">
+        <span class="material-symbols-outlined">chat_bubble</span>
+        <span>3</span>
+      </button>
+      <button class="interaction-btn share-btn">
+        <span class="material-symbols-outlined">share</span>
+      </button>
+    </div>
+  </article>
+  
+  <!-- Podés copiar y pegar la etiqueta <article> entera si querés ver más publicaciones falsas de prueba -->
+</div>
