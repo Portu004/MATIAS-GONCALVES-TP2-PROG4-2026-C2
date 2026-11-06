@@ -23,7 +23,7 @@ export class AuthService {
     const hashedPassword = await bcrypt.hash(dto.contrasena, 10);
     const { repetirContrasena, ...userData } = dto;
     
-    // logica de Cloudinary: Si hay imagen, se sube y obtengo la URL
+    // logica de Cloudinary: si hay imagen, se sube y obtengo la URL
     let imagenUrl = null;
     if (file) {
       const uploadResult = await this.cloudinaryService.uploadImage(file);
