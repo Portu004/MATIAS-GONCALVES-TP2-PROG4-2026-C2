@@ -14,6 +14,29 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
   return null;
 }
 
+function ageValidator(minAge: number) {
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (!control.value) return null;
+    
+    const birthDate = new Date(control.value);
+    const today = new Date();
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    
+    // Si todavía no pasó su mes de cumpleaños, o si estamos en el mes pero no llegó el día, restamos 1 a la edad
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    if (age < minAge) {
+      return { underAge: true, requiredAge: minAge, currentAge: age };
+    }
+    return null;
+  };
+}
+
+
 @Component({
   selector: 'app-registro',
   imports: [ReactiveFormsModule, ConfirmModalComponent],
@@ -33,13 +56,13 @@ export class RegistroComponent {
     private authService: AuthService 
   ) {
     this.registroForm = this.fb.group({
-      nombre: ['', Validators.required],
-      apellido: ['', Validators.required],
+      nombre: ['',[ Validators.required,Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
+      apellido: ['',[ Validators.required,Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
       correo: ['', [Validators.required, Validators.email]],
       nombreUsuario: ['', Validators.required],
       contrasena: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*\d).{8,}$/)]],
       repetirContrasena: ['', Validators.required],
-      fechaNacimiento: ['', Validators.required],
+      fechaNacimiento: ['', [Validators.required, ageValidator(13)]],
       descripcionBreve: ['', Validators.required],
       imagenPerfil: [null]
     }, { validators: passwordMatchValidator });
