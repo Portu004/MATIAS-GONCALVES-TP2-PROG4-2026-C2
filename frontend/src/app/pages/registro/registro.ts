@@ -51,7 +51,7 @@ export class RegistroComponent {
     }
   }
 
-  onSubmit() {
+onSubmit() {
     if (this.registroForm.invalid) {
       this.registroForm.markAllAsTouched();
       this.mensajeModal = 'Por favor, completa correctamente todos los campos obligatorios.';
@@ -60,15 +60,30 @@ export class RegistroComponent {
       return;
     }
     
-    // envio los datos completos, incluyendo repetirContrasena
-    const datosParaBackend = this.registroForm.value;
+    // creo el objeto FormData
+    const formData = new FormData();
+    const valores = this.registroForm.value;
 
-    this.authService.registro(datosParaBackend).subscribe({
+    // agrego todos los campos de texto
+    Object.keys(valores).forEach(key => {
+      // excluyo campos que el backend no necesita guardar en la base de datos
+      if (key !== 'repetirContrasena' && key !== 'imagenPerfil') {
+        formData.append(key, valores[key]);
+      }
+    });
+
+    if (this.imagenSeleccionada) {
+      formData.append('file', this.imagenSeleccionada);
+    }
+
+    // envio el FormData al servicio
+    this.authService.registro(formData).subscribe({
       next: (respuesta) => {
         this.registroExitoso = true;
         this.mensajeModal = '¡Registro exitoso! Redirigiendo al login...';
         this.mostrarModal = true;
         this.registroForm.reset();
+        this.imagenSeleccionada = null; 
       },
       error: (error) => {
         console.error('Error del backend:', error);
