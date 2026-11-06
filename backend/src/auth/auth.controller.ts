@@ -1,4 +1,5 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, UseInterceptors, UploadedFile } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -8,12 +9,16 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('registro')
-  registrar(@Body() body: RegisterDto) {
-    return this.authService.register(body); 
+  @UseInterceptors(FileInterceptor('file')) 
+  registrar(
+    @Body() body: RegisterDto,
+    @UploadedFile() file?: Express.Multer.File 
+  ) {
+    return this.authService.register(body, file);
   }
 
   @Post('login')
   login(@Body() body: LoginDto) {
-    return this.authService.login(body); 
+    return this.authService.login(body);
   }
 }

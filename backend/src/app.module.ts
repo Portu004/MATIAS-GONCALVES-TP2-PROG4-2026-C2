@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { PublicacionesModule } from './publicaciones/publicaciones.module.js';
+import { CloudinaryService } from './cloudinary/cloudinary.service.js';
 
 @Module({
   imports: [
@@ -16,6 +17,6 @@ import { PublicacionesModule } from './publicaciones/publicaciones.module.js';
     PublicacionesModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, CloudinaryService],
 })
 export class AppModule {}
