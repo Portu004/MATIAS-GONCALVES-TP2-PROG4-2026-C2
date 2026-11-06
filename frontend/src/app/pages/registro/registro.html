@@ -11,12 +11,19 @@
         <div class="col-md-6 mb-3">
           <label class="form-label">Nombre</label>
           <input type="text" class="form-control custom-input" formControlName="nombre"
-                 [class.is-invalid]="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched">
+                [class.is-invalid]="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched">
+          @if (registroForm.get('nombre')?.errors?.['pattern'] && registroForm.get('nombre')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Solo se permiten letras.</div>
+          }
         </div>
+        
         <div class="col-md-6 mb-3">
           <label class="form-label">Apellido</label>
           <input type="text" class="form-control custom-input" formControlName="apellido"
-                 [class.is-invalid]="registroForm.get('apellido')?.invalid && registroForm.get('apellido')?.touched">
+                [class.is-invalid]="registroForm.get('apellido')?.invalid && registroForm.get('apellido')?.touched">
+          @if (registroForm.get('apellido')?.errors?.['pattern'] && registroForm.get('apellido')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Solo se permiten letras.</div>
+          }
         </div>
       </div>
 
@@ -26,6 +33,10 @@
           <label class="form-label">Correo Electrónico</label>
           <input type="email" class="form-control custom-input" formControlName="correo"
                  [class.is-invalid]="registroForm.get('correo')?.invalid && registroForm.get('correo')?.touched">
+          <!-- Mensaje de error para el correo -->
+          @if (registroForm.get('correo')?.errors?.['email'] && registroForm.get('correo')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Por favor, ingresá un correo válido (ej: nombre@dominio.com).</div>
+          }
         </div>
         <div class="col-md-6 mb-3">
           <label class="form-label">Nombre de Usuario</label>
@@ -55,11 +66,15 @@
       </div>
 
       <div class="row">
-        <!-- Nacimiento e Imagen -->
+        <!-- nacimiento e Imagen -->
         <div class="col-md-6 mb-3">
           <label class="form-label">Fecha de Nacimiento</label>
           <input type="date" class="form-control custom-input" formControlName="fechaNacimiento"
                  [class.is-invalid]="registroForm.get('fechaNacimiento')?.invalid && registroForm.get('fechaNacimiento')?.touched">
+          <!-- Mensaje de error para la edad -->
+          @if (registroForm.get('fechaNacimiento')?.errors?.['underAge'] && registroForm.get('fechaNacimiento')?.touched) {
+            <div class="invalid-feedback d-block" style="font-size: 0.8rem;">Debés tener al menos 13 años para registrarte.</div>
+          }
         </div>
         <div class="col-md-6 mb-3">
           <label class="form-label">Imagen de Perfil</label>
@@ -67,7 +82,7 @@
         </div>
       </div>
 
-      <!-- Descripción Breve -->
+      <!-- descripcion Breve -->
       <div class="mb-4">
         <label class="form-label">Descripción Breve</label>
         <textarea class="form-control custom-input" rows="2" formControlName="descripcionBreve"
