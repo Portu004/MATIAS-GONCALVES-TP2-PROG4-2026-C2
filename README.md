@@ -1,9 +1,9 @@
 # Red Social - TP2 Programación IV
 
-**Alumno:** Matias Goncalves
-**Deploy Frontend:** https://matias-goncalves-tp-2-prog-4-2026-c.vercel.app/
-**Deploy Backend:** https://matias-goncalves-tp2-prog4-2026-c2.onrender.com
-## 🚀 Sprint 1 Completado
+### **Alumno:** Matias Goncalves
+### **Deploy Frontend:** https://matias-goncalves-tp-2-prog-4-2026-c.vercel.app/
+### **Deploy Backend:** https://matias-goncalves-tp2-prog4-2026-c2.onrender.com
+### 🚀 Sprint 1 Completado
 
 ### 🏗️ Arquitectura y Deploy
 * **Frontend:** Desarrollado en Angular y desplegado exitosamente en **Vercel**.
