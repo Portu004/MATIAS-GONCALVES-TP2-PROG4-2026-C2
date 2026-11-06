@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
@@ -15,7 +15,7 @@ export class LoginComponent {
   mostrarModal: boolean = false;
   mensajeModal: string = '';
 
-  constructor(private fb: FormBuilder, private router: Router, private authService: AuthService) {
+  constructor(private fb: FormBuilder, private router: Router, private authService: AuthService,private cdr: ChangeDetectorRef) {
     this.loginForm = this.fb.group({
       identificador: ['', Validators.required],
       contrasena: ['', [
@@ -42,6 +42,8 @@ onSubmit() {
       error: (error) => {
         console.error('Error al iniciar sesión:', error);
         this.mensajeModal = 'Usuario o contraseña incorrectos.';
+        this.mostrarModal = true;
+        this.cdr.detectChanges();
       }
     });
   }
