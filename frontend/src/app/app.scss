@@ -1,5 +1,9 @@
-main {
-  margin-left: 80px; 
+main { 
   min-height: 100vh;
   background-color: #F0F4F8; /* color de fondo general de la app */
+  transition: margin-left 0.3s ease;
+}
+
+main.con-navbar {
+  margin-left: 80px; 
 }
