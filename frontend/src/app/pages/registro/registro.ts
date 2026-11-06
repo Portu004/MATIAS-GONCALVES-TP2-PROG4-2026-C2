@@ -67,7 +67,7 @@ onSubmit() {
     // agrego todos los campos de texto
     Object.keys(valores).forEach(key => {
       // excluyo campos que el backend no necesita guardar en la base de datos
-      if (key !== 'repetirContrasena' && key !== 'imagenPerfil') {
+      if (key !== 'imagenPerfil') {
         formData.append(key, valores[key]);
       }
     });
