@@ -156,6 +156,21 @@
       strong { color: #1C2541; font-size: 1.1rem; }
       span { color: #8fa0b5; font-size: 0.9rem; }
     }
+
+    .delete-btn {
+        margin-left: auto;
+        color: #ff4b4b;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
   }
 
   .post-content {

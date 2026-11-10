@@ -1,59 +1,82 @@
 <div class="feed-container">
-  <!-- Encabezado -->
   <header class="feed-header">
     <h2>Inicio</h2>
+    <!-- opciones de ordenamiento -->
+    <div class="sort-options">
+      <button (click)="cambiarOrden('fecha')" [class.active]="ordenActual === 'fecha'">Más recientes</button>
+      <button (click)="cambiarOrden('likes')" [class.active]="ordenActual === 'likes'">Más populares</button>
+    </div>
   </header>
 
-  <!-- caja para crear una nueva publicacion -->
+  <!-- CAJA PARA CREAR -->
   <div class="create-post-card">
     <div class="avatar-placeholder">
-      <span class="material-symbols-outlined">account_circle</span>
+      @if (usuarioActual?.imagenPerfil) {
+        <img [src]="usuarioActual.imagenPerfil" class="user-avatar">
+      } @else {
+        <span class="material-symbols-outlined">account_circle</span>
+      }
     </div>
+    
     <div class="post-input-area">
-      <textarea placeholder="¿Qué está pasando en tu órbita?"></textarea>
+      <textarea [(ngModel)]="nuevaPublicacionTexto" placeholder="¿Qué está pasando en tu órbita?"></textarea>
       
       <div class="post-actions">
         <div class="media-buttons">
-          <button class="icon-btn" title="Subir imagen">
+          <input type="file" #fileInput (change)="alSeleccionarArchivo($event)" style="display: none;" accept="image/*">
+          <button class="icon-btn" title="Subir imagen" (click)="fileInput.click()">
             <span class="material-symbols-outlined">image</span>
           </button>
-          <button class="icon-btn" title="Añadir emoji">
-            <span class="material-symbols-outlined">mood</span>
-          </button>
+          
+          @if (archivoSeleccionado) {
+            <span class="file-name">
+              {{ archivoSeleccionado.name }}
+            </span>
+          }
         </div>
-        <button class="btn-publicar">Publicar</button>
+        <button class="btn-publicar" (click)="publicar()">Publicar</button>
       </div>
     </div>
   </div>
 
-  <!-- tarjeta de una publicacion (Simulada por ahora) -->
-  <article class="post-card">
-    <div class="post-header">
-      <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="user-avatar">
-      <div class="user-info">
-        <strong>Matías Goncalves</strong>
-        <span>@mati.test · Hace 2 horas</span>
+  <!-- BUCLE DE PUBLICACIONES -->
+  @for (post of publicaciones; track post._id) {
+    <article class="post-card">
+      <div class="post-header">
+        <img [src]="post.autor.imagenPerfil || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+        <div class="user-info">
+          <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
+          <span>@{{ post.autor.nombreUsuario }} • {{ post.createdAt | date:'short' }}</span>
+        </div>
+        
+        @if (post.autor._id === usuarioActual?._id) {
+          <button class="delete-btn" (click)="eliminar(post._id)">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        }
       </div>
-    </div>
-    
-    <div class="post-content">
-      <p>¡Bienvenidos a Orbit! Terminando la configuración del frontend y la barra lateral. Ya estamos conectados a MongoDB Atlas.</p>
-    </div>
-    
-    <div class="post-footer">
-      <button class="interaction-btn heart-btn">
-        <span class="material-symbols-outlined">favorite</span>
-        <span>12</span>
-      </button>
-      <button class="interaction-btn comment-btn">
-        <span class="material-symbols-outlined">chat_bubble</span>
-        <span>3</span>
-      </button>
-      <button class="interaction-btn share-btn">
-        <span class="material-symbols-outlined">share</span>
-      </button>
-    </div>
-  </article>
-  
-  <!-- Podés copiar y pegar la etiqueta <article> entera si querés ver más publicaciones falsas de prueba -->
+      
+      <div class="post-content">
+        <p>{{ post.descripcion }}</p>
+        
+        @if (post.imagenUrl) {
+          <img [src]="post.imagenUrl" class="post-image">
+        }
+      </div>
+      
+      <div class="post-footer">
+        <button class="interaction-btn heart-btn" 
+                [class.liked]="post.meGustas.includes(usuarioActual?._id)"
+                (click)="toggleLike(post)">
+          <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActual?._id)">favorite</span>
+          <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
+        </button>
+        
+        <button class="interaction-btn comment-btn">
+          <span class="material-symbols-outlined">chat_bubble</span>
+          <span>0</span>
+        </button>
+      </div>
+    </article>
+  }
 </div>

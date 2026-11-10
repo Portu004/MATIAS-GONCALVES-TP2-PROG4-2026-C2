@@ -15,11 +15,11 @@ export class Publicacion {
     imagenUrl: string; 
 
     // usuario que creo la publicacion
-    @Prop({ type: Types.ObjectId, ref: 'Usuario', required: true })
+    @Prop({ type: Types.ObjectId, ref: 'User', required: true })
     autor: Types.ObjectId;
 
     // evito que un usuario dé mas de un me gusta
-    @Prop({ type: [{ type: Types.ObjectId, ref: 'Usuario' }], default: [] })
+    @Prop({ type: [{ type: Types.ObjectId, ref: 'User' }], default: [] })
     meGustas: Types.ObjectId[];
 
     @Prop({ default: 0 })
