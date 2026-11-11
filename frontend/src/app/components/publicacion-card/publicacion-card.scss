@@ -1,0 +1,108 @@
+.post-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+  
+  .post-header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #ABC4FF;
+      object-fit: cover;
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      
+      strong {
+        color: #1C2541;
+        font-size: 1.1rem;
+      }
+      
+      span {
+        color: #8fa0b5;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .delete-btn {
+      margin-left: auto;
+      color: #ff4b4b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+  
+  .post-content {
+    color: #1C2541;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    
+    .post-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+      object-fit: cover;
+    }
+  }
+  
+  .post-footer {
+    display: flex;
+    justify-content: space-between;
+    max-width: 80%;
+    border-top: 1px solid #F0F4F8;
+    padding-top: 1rem;
+    
+    .interaction-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      color: #8fa0b5;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      
+      .material-symbols-outlined {
+        font-size: 1.3rem;
+        &.filled {
+          font-variation-settings: 'FILL' 1;
+        }
+      }
+      
+      &.heart-btn:hover, &.liked { 
+        color: #ff4b4b; 
+      }
+      &.comment-btn:hover { 
+        color: #4CC9F0; 
+      }
+      &.share-btn:hover { 
+        color: #1C2541; 
+      }
+    }
+  }
+}

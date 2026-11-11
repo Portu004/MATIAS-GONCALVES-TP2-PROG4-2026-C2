@@ -20,7 +20,6 @@
     
     <div class="post-input-area">
       <textarea [(ngModel)]="nuevaPublicacionTexto" placeholder="¿Qué está pasando en tu órbita?"></textarea>
-      
       <div class="post-actions">
         <div class="media-buttons">
           <input type="file" #fileInput (change)="alSeleccionarArchivo($event)" style="display: none;" accept="image/*">
@@ -41,43 +40,12 @@
 
   <!-- BUCLE DE PUBLICACIONES -->
   @for (post of publicaciones; track post._id) {
-    <article class="post-card">
-      <div class="post-header">
-        <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
-        <div class="user-info">
-          <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
-          <span>@{{ post.autor.nombreUsuario }} • {{ post.createdAt | date:'short' }}</span>
-        </div>
-        
-        @if (post.autor._id === usuarioActual?._id) {
-          <button class="delete-btn" (click)="eliminar(post._id)">
-            <span class="material-symbols-outlined">delete</span>
-          </button>
-        }
-      </div>
-      
-      <div class="post-content">
-        <p>{{ post.descripcion }}</p>
-        
-        @if (post.imagenUrl) {
-          <img [src]="post.imagenUrl" class="post-image">
-        }
-      </div>
-      
-      <div class="post-footer">
-        <button class="interaction-btn heart-btn" 
-                [class.liked]="post.meGustas.includes(usuarioActual?._id)"
-                (click)="toggleLike(post)">
-          <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActual?._id)">favorite</span>
-          <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
-        </button>
-        
-        <button class="interaction-btn comment-btn">
-          <span class="material-symbols-outlined">chat_bubble</span>
-          <span>0</span>
-        </button>
-      </div>
-    </article>
+    <app-publicacion-card 
+      [post]="post" 
+      [usuarioActualId]="usuarioActual?._id"
+      (like)="toggleLike($event)"
+      (eliminar)="eliminar($event)">
+    </app-publicacion-card>
   }
 </div>
 

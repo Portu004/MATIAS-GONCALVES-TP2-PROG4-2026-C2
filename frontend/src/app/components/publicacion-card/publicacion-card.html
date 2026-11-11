@@ -1,0 +1,37 @@
+<article class="post-card">
+  <div class="post-header">
+    <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+    <div class="user-info">
+      <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
+      <span>@{{ post.autor.nombreUsuario }} · {{ post.createdAt | date:'short' }}</span>
+    </div>
+    
+    @if (post.autor._id === usuarioActualId) {
+      <button class="delete-btn" (click)="onEliminar()">
+        <span class="material-symbols-outlined">delete</span>
+      </button>
+    }
+  </div>
+  
+  <div class="post-content">
+    <p>{{ post.descripcion }}</p>
+    
+    @if (post.imagenUrl) {
+      <img [src]="post.imagenUrl" class="post-image">
+    }
+  </div>
+  
+  <div class="post-footer">
+    <button class="interaction-btn heart-btn" 
+            [class.liked]="post.meGustas.includes(usuarioActualId)"
+            (click)="onLike()">
+      <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActualId)">favorite</span>
+      <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
+    </button>
+    
+    <button class="interaction-btn comment-btn">
+      <span class="material-symbols-outlined">chat_bubble</span>
+      <span>0</span>
+    </button>
+  </div>
+</article>

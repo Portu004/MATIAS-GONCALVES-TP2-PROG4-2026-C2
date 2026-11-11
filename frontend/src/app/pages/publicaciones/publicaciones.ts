@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { PublicacionesService } from '../../services/publicaciones';
 import { DatePipe, NgStyle } from '@angular/common';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
+import { PublicacionCardComponent } from '../../components/publicacion-card/publicacion-card';
 
 @Component({
   selector: 'app-publicaciones',
-  imports: [FormsModule, DatePipe, NgStyle, ConfirmModalComponent],
+  imports: [FormsModule, DatePipe, NgStyle, ConfirmModalComponent, PublicacionCardComponent],
   templateUrl: './publicaciones.html',
   styleUrl: './publicaciones.scss',
 })
@@ -94,20 +95,44 @@ cargarMasPublicaciones() {
     });
   }
 
-  toggleLike(publicacion: any) {
-    const yaDioLike = publicacion.meGustas.includes(this.usuarioActual?._id);
+toggleLike(publicacion: any) {
+    const userId = this.usuarioActual._id;
+    const yaDioLike = publicacion.meGustas.includes(userId);
     
     if (yaDioLike) {
-      this.publicacionesService.quitarLike(publicacion._id, this.usuarioActual._id).subscribe(() => {
-        this.cargarPublicaciones();
+      // filtro creando un arreglo nuevo para que se detecte el cambio rapido
+      publicacion.meGustas = publicacion.meGustas.filter((id: string) => id !== userId);
+      publicacion.cantidadLikes = Math.max(0, (publicacion.cantidadLikes || 0) - 1);
+    } else {
+      // agrego el ID creando un arreglo nuevo
+      publicacion.meGustas = [...publicacion.meGustas, userId];
+      publicacion.cantidadLikes = (publicacion.cantidadLikes || 0) + 1;
+    }
+    
+    this.cdr.detectChanges();
+
+    // hago una peticion (Silenciosa)
+    if (yaDioLike) {
+      this.publicacionesService.quitarLike(publicacion._id, userId).subscribe({
+        error: (err) => {
+          console.error('Error al quitar like, revirtiendo...', err);
+          publicacion.meGustas = [...publicacion.meGustas, userId];
+          publicacion.cantidadLikes += 1;
+          this.cdr.detectChanges();
+        }
       });
     } else {
-      this.publicacionesService.darLike(publicacion._id, this.usuarioActual._id).subscribe(() => {
-        this.cargarPublicaciones();
+      this.publicacionesService.darLike(publicacion._id, userId).subscribe({
+        error: (err) => {
+          console.error('Error al dar like, revirtiendo...', err);
+          // si el servidor falla, le saco el like (revertimos)
+          publicacion.meGustas = publicacion.meGustas.filter((id: string) => id !== userId);
+          publicacion.cantidadLikes -= 1;
+          this.cdr.detectChanges();
+        }
       });
     }
   }
-
   eliminar(publicacionId: string) {
     this.publicacionAEliminar = publicacionId;
     this.mostrarModalEliminar = true;
@@ -115,11 +140,20 @@ cargarMasPublicaciones() {
 
   onConfirmarEliminar(confirmado: boolean) {
     if (confirmado && this.publicacionAEliminar) {
-      this.publicacionesService.eliminarPublicacion(this.publicacionAEliminar, this.usuarioActual._id).subscribe(() => {
-        this.cargarPublicaciones();
+      const idAEliminar = this.publicacionAEliminar; 
+      
+      // filtro el arreglo para dejar todas las publicaciones menos la que borre
+      this.publicaciones = this.publicaciones.filter(pub => pub._id !== idAEliminar);
+      this.publicacionesService.eliminarPublicacion(idAEliminar, this.usuarioActual._id).subscribe({
+        error: (err) => {
+          console.error('Error al eliminar en el backend, revirtiendo...', err);
+          this.cargarPublicaciones();
+        }
       });
     }
+    
     this.mostrarModalEliminar = false;
     this.publicacionAEliminar = null;
+    this.cdr.detectChanges();
   }
 }
