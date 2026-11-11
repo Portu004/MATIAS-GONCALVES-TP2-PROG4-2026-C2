@@ -3,29 +3,34 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Publicacion, PublicacionDocument } from './schemas/publicacion.schema.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
-import { CloudinaryService } from '../cloudinary/cloudinary.service.js'; 
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class PublicacionesService {
 constructor(
     @InjectModel(Publicacion.name) private publicacionModel: Model<PublicacionDocument>,
-    private cloudinaryService: CloudinaryService 
+    private cloudinaryService: CloudinaryService
 ) {}
 
 async crear(crearPublicacionDto: CrearPublicacionDto, file?: Express.Multer.File) {
     try {
     let imagenUrl = null;
 
-    
+
     if (file) {
-    const uploadResult = await this.cloudinaryService.uploadImage(file);
+    const uploadResult = await this.cloudinaryService.uploadImage(file, {
+      folder: 'orbit_publicaciones',
+      transformation: [
+        { width: 800, crop: 'limit' } 
+      ]
+    });
     imagenUrl = uploadResult.secure_url;
     }
 
       // creo la publicacion en la base de datos
     const nuevaPublicacion = new this.publicacionModel({
         ...crearPublicacionDto,
-        imagenUrl: imagenUrl, 
+        imagenUrl: imagenUrl,
     });
 
     return await nuevaPublicacion.save();

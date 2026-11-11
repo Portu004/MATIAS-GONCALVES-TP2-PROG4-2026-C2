@@ -177,6 +177,13 @@
     font-size: 1.05rem;
     line-height: 1.5;
     margin-bottom: 1.5rem;
+
+    .post-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+      object-fit: cover;
+    }
   }
 
   .post-footer {

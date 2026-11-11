@@ -11,8 +11,8 @@
   <!-- CAJA PARA CREAR -->
   <div class="create-post-card">
     <div class="avatar-placeholder">
-      @if (usuarioActual?.imagenPerfil) {
-        <img [src]="usuarioActual.imagenPerfil" class="user-avatar">
+      @if (usuarioActual?.imagenPerfilUrl) {
+        <img [src]="usuarioActual.imagenPerfilUrl" class="user-avatar">
       } @else {
         <span class="material-symbols-outlined">account_circle</span>
       }
@@ -43,7 +43,7 @@
   @for (post of publicaciones; track post._id) {
     <article class="post-card">
       <div class="post-header">
-        <img [src]="post.autor.imagenPerfil || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+        <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
         <div class="user-info">
           <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
           <span>@{{ post.autor.nombreUsuario }} • {{ post.createdAt | date:'short' }}</span>
