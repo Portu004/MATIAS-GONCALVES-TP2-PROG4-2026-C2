@@ -20,7 +20,7 @@ export class Publicaciones implements OnInit {
   offset = 0;
   ordenActual = 'fecha';
 
-  // Modal de confirmación
+  // modal de confirmacion
   mostrarModalEliminar = false;
   publicacionAEliminar: string | null = null;
 

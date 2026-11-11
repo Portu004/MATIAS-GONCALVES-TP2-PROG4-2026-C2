@@ -1,24 +1,23 @@
 <div class="profile-container">
-  <!-- Tarjeta principal de información del usuario -->
+  <!-- tarjeta principal de informacion del usuario -->
   <section class="profile-header-card">
     <div class="cover-photo"></div>
     
     <div class="profile-details">
-      <!-- Foto y botón -->
+      <!-- foto y boton -->
       <div class="avatar-wrapper">
         <img [src]="usuarioActual?.imagenPerfil || '/android-chrome-192x192.png'" alt="Foto de perfil" class="profile-avatar">
         <button class="btn-edit">Editar Perfil</button>
       </div>
 
-      <!-- Datos dinámicos -->
+      <!-- datos dinamicos -->
       <div class="user-names">
         <h2>{{ usuarioActual?.nombre }} {{ usuarioActual?.apellido }}</h2>
         <span class="username">{{ usuarioActual?.email }}</span>
       </div>
 
       <p class="bio">
-        <!-- Si tenés biografía en tu DB la mostramos, sino un texto por defecto -->
-        {{ usuarioActual?.biografia || 'Desarrollador Full Stack | Estudiante en UTN' }}
+        {{ usuarioActual?.descripcionBreve || 'Desarrollador Full Stack | Estudiante en UTN' }}
       </p>
 
       <div class="stats">
@@ -28,7 +27,7 @@
     </div>
   </section>
 
-  <!-- Pestañas -->
+  <!-- pestañas -->
   <div class="profile-tabs">
     <button class="tab-btn" [class.active]="pestanaActiva === 'publicaciones'" (click)="cambiarPestana('publicaciones')">Publicaciones</button>
     <button class="tab-btn" [class.active]="pestanaActiva === 'likes'" (click)="cambiarPestana('likes')">Me gusta</button>

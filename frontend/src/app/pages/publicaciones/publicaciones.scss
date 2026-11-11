@@ -12,7 +12,7 @@
       margin: 0;
     }
 
-    /* Nueva clase para los botones de ordenamiento */
+    
     .sort-options {
       margin-top: 10px;
       display: flex;
@@ -58,7 +58,7 @@
         font-size: 3rem;
         color: #ABC4FF;
       }
-      /* Clase pura para el avatar en vez del inline style */
+      
       .user-avatar {
         width: 48px;
         height: 48px;
@@ -115,7 +115,7 @@
             }
           }
 
-          /* Clase para el texto del archivo seleccionado */
+          
           .file-name {
             font-size: 0.9rem;
             color: #8fa0b5;
@@ -182,7 +182,7 @@
         }
       }
 
-      /* Nueva clase para el botón de borrar */
+      
       .delete-btn {
         margin-left: auto;
         color: #ff4b4b;
@@ -205,7 +205,7 @@
       line-height: 1.5;
       margin-bottom: 1.5rem;
 
-      /* Clase para la imagen adjunta */
+      
       .post-image {
         max-width: 100%;
         border-radius: 8px;
@@ -234,7 +234,7 @@
 
         .material-symbols-outlined {
           font-size: 1.3rem;
-          /* Modificador para iconos rellenos */
+          
           &.filled {
             font-variation-settings: 'FILL' 1;
           }

@@ -14,7 +14,7 @@ export class MiPerfil implements OnInit {
   misPublicaciones: any[] = [];
   pestanaActiva: string = 'publicaciones';
 
-  // Modal de confirmación
+  // modal de confirmacion
   mostrarModalEliminar = false;
   publicacionAEliminar: string | null = null;
 
