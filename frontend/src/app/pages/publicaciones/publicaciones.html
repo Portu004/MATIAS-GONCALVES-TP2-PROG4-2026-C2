@@ -80,3 +80,11 @@
     </article>
   }
 </div>
+
+<!-- Modal de confirmación para eliminar -->
+@if (mostrarModalEliminar) {
+  <app-confirm-modal
+    mensaje="¿Seguro que querés eliminar esta publicación?"
+    (respuesta)="onConfirmarEliminar($event)">
+  </app-confirm-modal>
+}

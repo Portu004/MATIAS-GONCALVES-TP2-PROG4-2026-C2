@@ -12,7 +12,11 @@ import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-mo
 export class MiPerfil implements OnInit {
   usuarioActual: any;
   misPublicaciones: any[] = [];
-  pestanaActiva: string = 'publicaciones'; 
+  pestanaActiva: string = 'publicaciones';
+
+  // Modal de confirmación
+  mostrarModalEliminar = false;
+  publicacionAEliminar: string | null = null;
 
   constructor(
     private publicacionesService: PublicacionesService,
@@ -50,11 +54,18 @@ export class MiPerfil implements OnInit {
   }
 
   eliminar(publicacionId: string) {
-    if(confirm('¿Seguro que querés eliminar tu publicación?')) {
-      this.publicacionesService.eliminarPublicacion(publicacionId, this.usuarioActual._id).subscribe(() => {
+    this.publicacionAEliminar = publicacionId;
+    this.mostrarModalEliminar = true;
+  }
+
+  onConfirmarEliminar(confirmado: boolean) {
+    if (confirmado && this.publicacionAEliminar) {
+      this.publicacionesService.eliminarPublicacion(this.publicacionAEliminar, this.usuarioActual._id).subscribe(() => {
         this.cargarMisPublicaciones();
       });
     }
+    this.mostrarModalEliminar = false;
+    this.publicacionAEliminar = null;
   }
 
   cambiarPestana(pestana: string) {

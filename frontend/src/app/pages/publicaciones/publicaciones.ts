@@ -1,11 +1,12 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PublicacionesService } from '../../services/publicaciones'; 
-import { DatePipe, NgStyle } from '@angular/common'; 
+import { PublicacionesService } from '../../services/publicaciones';
+import { DatePipe, NgStyle } from '@angular/common';
+import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-publicaciones',
-  imports: [FormsModule, DatePipe, NgStyle], 
+  imports: [FormsModule, DatePipe, NgStyle, ConfirmModalComponent],
   templateUrl: './publicaciones.html',
   styleUrl: './publicaciones.scss',
 })
@@ -18,6 +19,10 @@ export class Publicaciones implements OnInit {
   limit = 10;
   offset = 0;
   ordenActual = 'fecha';
+
+  // Modal de confirmación
+  mostrarModalEliminar = false;
+  publicacionAEliminar: string | null = null;
 
   constructor(private publicacionesService: PublicacionesService, private cdr: ChangeDetectorRef) {}
 
@@ -87,10 +92,17 @@ export class Publicaciones implements OnInit {
   }
 
   eliminar(publicacionId: string) {
-    if(confirm('¿Seguro que querés eliminar esto?')) {
-      this.publicacionesService.eliminarPublicacion(publicacionId, this.usuarioActual._id).subscribe(() => {
+    this.publicacionAEliminar = publicacionId;
+    this.mostrarModalEliminar = true;
+  }
+
+  onConfirmarEliminar(confirmado: boolean) {
+    if (confirmado && this.publicacionAEliminar) {
+      this.publicacionesService.eliminarPublicacion(this.publicacionAEliminar, this.usuarioActual._id).subscribe(() => {
         this.cargarPublicaciones();
       });
     }
+    this.mostrarModalEliminar = false;
+    this.publicacionAEliminar = null;
   }
 }
