@@ -32,12 +32,11 @@ export class MiPerfil implements OnInit {
   }
 
   cargarMisPublicaciones() {
-    this.publicacionesService.obtenerPublicaciones(50, 0, 'fecha').subscribe({
+    // limit, offset, orden y como 4to parametro el ID del usuario actual
+    this.publicacionesService.obtenerPublicaciones(3, 0, 'fecha', this.usuarioActual._id).subscribe({
       next: (res) => {
-        // filtro para que el autor coincida con mi ID
-      this.misPublicaciones = res.publicaciones
-          .filter((post: any) => post.autor._id === this.usuarioActual._id)
-          .slice(0, 3);
+        // el backend ya filtro y limito, le asigno la respuesta
+        this.misPublicaciones = res.publicaciones;
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Error al cargar mi perfil', err)
