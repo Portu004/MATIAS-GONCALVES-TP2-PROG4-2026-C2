@@ -81,6 +81,12 @@
   }
 </div>
 
+<div class="load-more-container">
+  <button class="load-more-btn" (click)="cargarMasPublicaciones()">
+    Cargar más publicaciones
+  </button>
+</div>
+
 <!-- Modal de confirmación para eliminar -->
 @if (mostrarModalEliminar) {
   <app-confirm-modal

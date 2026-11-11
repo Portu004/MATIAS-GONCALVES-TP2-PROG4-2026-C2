@@ -16,7 +16,7 @@ export class Publicaciones implements OnInit {
   usuarioActual: any;
   archivoSeleccionado: File | null = null;
 
-  limit = 10;
+  limit = 8;
   offset = 0;
   ordenActual = 'fecha';
 
@@ -44,6 +44,23 @@ export class Publicaciones implements OnInit {
         error: (err) => console.error('Error al cargar publicaciones', err)
       });
   }
+
+cargarMasPublicaciones() {
+    this.offset += this.limit; // avanzo a la siguiente pagina 
+
+    this.publicacionesService.obtenerPublicaciones(this.limit, this.offset, this.ordenActual)
+      .subscribe({
+        next: (res) => {
+          if (res.publicaciones.length > 0) {
+            // el array viejo con los resultados nuevos
+            this.publicaciones = [...this.publicaciones, ...res.publicaciones];
+            this.cdr.detectChanges();
+          }
+        },
+        error: (err) => console.error('Error al cargar más publicaciones', err)
+      });
+  }
+
 
   cambiarOrden(nuevoOrden: string) {
     this.ordenActual = nuevoOrden;
