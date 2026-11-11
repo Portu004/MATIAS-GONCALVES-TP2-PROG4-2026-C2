@@ -6,7 +6,7 @@
     <div class="profile-details">
       <!-- foto y boton -->
       <div class="avatar-wrapper">
-        <img [src]="usuarioActual?.imagenPerfil || '/android-chrome-192x192.png'" alt="Foto de perfil" class="profile-avatar">
+        <img [src]="usuarioActual?.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="profile-avatar">
         <button class="btn-edit">Editar Perfil</button>
       </div>
 
@@ -38,7 +38,7 @@
     @for (post of misPublicaciones; track post._id) {
       <article class="post-card">
         <div class="post-header">
-          <img [src]="post.autor.imagenPerfil || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+          <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
           <div class="user-info">
             <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
             <span>{{ post.autor.email }} • {{ post.createdAt | date:'short' }}</span>
@@ -69,6 +69,11 @@
             <span>0</span>
           </button>
         </div>
+        <div class="comments-section">
+        <p class="empty-comments-text">
+          Aún no hay comentarios en esta publicación.
+        </p>
+      </div>
       </article>
     } @empty {
       <p style="text-align: center; color: #8fa0b5; margin-top: 2rem;">Aún no tenés publicaciones.</p>

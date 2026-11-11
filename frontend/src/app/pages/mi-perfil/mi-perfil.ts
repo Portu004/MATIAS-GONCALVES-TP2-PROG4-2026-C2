@@ -35,9 +35,9 @@ export class MiPerfil implements OnInit {
     this.publicacionesService.obtenerPublicaciones(50, 0, 'fecha').subscribe({
       next: (res) => {
         // filtro para que el autor coincida con mi ID
-        this.misPublicaciones = res.publicaciones.filter(
-          (post: any) => post.autor._id === this.usuarioActual._id
-        );
+      this.misPublicaciones = res.publicaciones
+          .filter((post: any) => post.autor._id === this.usuarioActual._id)
+          .slice(0, 3);
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Error al cargar mi perfil', err)

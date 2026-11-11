@@ -204,4 +204,20 @@
       &.share-btn:hover { color: #1C2541; }
     }
   }
+
+  .comments-section {
+      background-color: #F0F4F8;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      
+      .empty-comments-text {
+        font-size: 0.9rem;
+        color: #8fa0b5;
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+      }
+    }
+
 }

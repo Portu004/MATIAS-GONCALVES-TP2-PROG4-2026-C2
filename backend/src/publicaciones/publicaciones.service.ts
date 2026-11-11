@@ -53,7 +53,7 @@ async obtenerTodas(limit: number, offset: number, orden: string, usuarioId?: str
         .sort(sortQuery)
         .skip(offset)
         .limit(limit)
-        .populate('autor', 'nombre apellido nombreUsuario imagenPerfil') 
+        .populate('autor', 'nombre apellido nombreUsuario imagenPerfilUrl') 
         .exec();
 
     const total = await this.publicacionModel.countDocuments(filtro);
