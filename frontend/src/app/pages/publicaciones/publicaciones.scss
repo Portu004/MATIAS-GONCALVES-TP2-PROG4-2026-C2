@@ -1,181 +1,173 @@
 .feed-container {
   max-width: 650px;
-  margin: 0 auto; 
+  margin: 0 auto;
   padding: 2rem 1rem;
-}
 
-.feed-header {
-  margin-bottom: 2rem;
-  
-  h2 {
-    color: #1C2541;
-    font-weight: 700;
-    font-size: 1.8rem;
-    margin: 0;
-  }
-}
-
-/* --- caja de crear publicacion --- */
-.create-post-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  gap: 1rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-  margin-bottom: 2.5rem;
-
-  .avatar-placeholder .material-symbols-outlined {
-    font-size: 3rem;
-    color: #ABC4FF; 
-  }
-
-  .post-input-area {
-    flex-grow: 1;
-
-    textarea {
-      width: 100%;
-      border: none;
-      resize: none;
-      font-size: 1.1rem;
-      font-family: inherit;
+  .feed-header {
+    margin-bottom: 2rem;
+    h2 {
       color: #1C2541;
-      outline: none;
-      background: transparent;
-      min-height: 60px;
-
-      &::placeholder {
-        color: #a0aabf;
-      }
-    }
-  }
-
-  .post-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1rem;
-    border-top: 1px solid #F0F4F8;
-    padding-top: 1rem;
-
-    .media-buttons {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: #4CC9F0;
-      cursor: pointer;
-      border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: background-color 0.2s;
-
-      &:hover {
-        background: rgba(76, 201, 240, 0.1);
-      }
-    }
-
-    .btn-publicar {
-      background-color: #4CC9F0;
-      color: #1C2541;
-      font-weight: 600;
-      font-size: 1rem;
-      border: none;
-      padding: 0.6rem 1.5rem;
-      border-radius: 20px; 
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
-      }
-    }
-  }
-}
-
-/* --- tarjetas del Feed --- */
-.post-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px); 
-}
-
-.post-header {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    margin-bottom: 1rem;
-
-    .user-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: #ABC4FF;
-      object-fit: cover;
-    }
-
-    .user-info {
-      display: flex;
-      flex-direction: column;
-
-      strong {
-        color: #1C2541;
-        font-size: 1.1rem;
-      }
-
-      span {
-        color: #8fa0b5;
-        font-size: 0.9rem;
-      }
-    }
-}
-
-.post-content {
-    color: #1C2541;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-}
-
-.post-footer {
-    display: flex;
-    justify-content: space-between;
-    max-width: 80%; 
-    border-top: 1px solid #F0F4F8;
-    padding-top: 1rem;
-
-    .interaction-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: none;
-    border: none;
-    color: #8fa0b5;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: color 0.2s ease;
-
-    .material-symbols-outlined {
-        font-size: 1.3rem;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 0;
     }
 
     
-    &.heart-btn:hover { color: #ff4b4b; }
-    &.comment-btn:hover { color: #4CC9F0; }
-    &.share-btn:hover { color: #1C2541; }
+    .sort-options {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+
+      button {
+        background: transparent;
+        border: 1px solid #a0aabf;
+        color: #8fa0b5;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+
+        &:hover {
+          background: rgba(171, 196, 255, 0.1);
+          color: #1C2541;
+          border-color: #1C2541;
+        }
+
+        &.active {
+          background: #4CC9F0;
+          color: #1C2541;
+          border-color: #4CC9F0;
+        }
+      }
+    }
+  }
+
+  /* --- caja de crear publicacion --- */
+  .create-post-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2.5rem;
+
+    .avatar-placeholder {
+      .material-symbols-outlined {
+        font-size: 3rem;
+        color: #ABC4FF;
+      }
+      
+      .user-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+
+    .post-input-area {
+      flex-grow: 1;
+
+      textarea {
+        width: 100%;
+        border: none;
+        resize: none;
+        font-size: 1.1rem;
+        font-family: inherit;
+        color: #1C2541;
+        outline: none;
+        background: transparent;
+        min-height: 60px;
+        &::placeholder {
+          color: #a0aabf;
+        }
+      }
+
+      .post-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        border-top: 1px solid #F0F4F8;
+        padding-top: 1rem;
+
+        .media-buttons {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+
+          .icon-btn {
+            background: none;
+            border: none;
+            color: #4CC9F0;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s;
+            &:hover {
+              background: rgba(76, 201, 240, 0.1);
+            }
+          }
+
+          
+          .file-name {
+            font-size: 0.9rem;
+            color: #8fa0b5;
+            margin-left: 10px;
+          }
+        }
+
+        .btn-publicar {
+          background-color: #4CC9F0;
+          color: #1C2541;
+          font-weight: 600;
+          font-size: 1rem;
+          border: none;
+          padding: 0.6rem 1.5rem;
+          border-radius: 20px;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+
+}
+
+.load-more-container {
+  text-align: center;
+  padding: 2rem 0; 
+  margin: 0; 
+
+  .load-more-btn {
+    background-color: transparent;
+    color: #0d6efd; 
+    border: 2px solid #0d6efd;
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem; 
+    font-size: 1rem;
+    font-weight: 600; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #0d6efd;
+      color: #ffffff;
+    }
+    
+    &:active {
+      transform: scale(0.98); 
     }
   }
 }

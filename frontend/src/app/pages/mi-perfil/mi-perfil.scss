@@ -4,17 +4,16 @@
   padding: 2rem 1rem;
 }
 
-/* --- Cabecera del Perfil --- */
+/* --- cabecera del Perfil --- */
 .profile-header-card {
   background: white;
   border-radius: 12px;
-  overflow: hidden; /* Para que la portada no se salga de los bordes redondeados */
+  overflow: hidden; 
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
   margin-bottom: 1.5rem;
 
   .cover-photo {
     height: 160px;
-    /* Degradado usando tu paleta de colores */
     background: linear-gradient(135deg, #1C2541 0%, #4CC9F0 100%);
   }
 
@@ -27,14 +26,14 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-top: -50px; /* Sube la foto para que pise mitad y mitad la portada */
+    margin-top: -50px; 
     margin-bottom: 1rem;
 
     .profile-avatar {
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      border: 4px solid white; /* Borde blanco para separarla del fondo */
+      border: 4px solid white; 
       background-color: #ABC4FF;
       object-fit: cover;
     }
@@ -91,7 +90,7 @@
   }
 }
 
-/* --- Pestañas --- */
+/* --- pestañas --- */
 .profile-tabs {
   display: flex;
   background: white;
@@ -118,12 +117,12 @@
 
     &.active {
       color: #1C2541;
-      border-bottom-color: #4CC9F0; /* Subrayado celeste */
+      border-bottom-color: #4CC9F0; 
     }
   }
 }
 
-/* --- Tarjeta de Publicación (Mismo estilo que el Feed) --- */
+/* --- tarjeta de Publicacion  --- */
 .post-card {
   background: white;
   border-radius: 12px;
@@ -156,6 +155,21 @@
       strong { color: #1C2541; font-size: 1.1rem; }
       span { color: #8fa0b5; font-size: 0.9rem; }
     }
+
+    .delete-btn {
+        margin-left: auto;
+        color: #ff4b4b;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
   }
 
   .post-content {
@@ -163,6 +177,13 @@
     font-size: 1.05rem;
     line-height: 1.5;
     margin-bottom: 1.5rem;
+
+    .post-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+      object-fit: cover;
+    }
   }
 
   .post-footer {
@@ -190,4 +211,20 @@
       &.share-btn:hover { color: #1C2541; }
     }
   }
+
+  .comments-section {
+      background-color: #F0F4F8;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      
+      .empty-comments-text {
+        font-size: 0.9rem;
+        color: #8fa0b5;
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+      }
+    }
+
 }

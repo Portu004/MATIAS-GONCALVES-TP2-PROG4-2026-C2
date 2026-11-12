@@ -1,70 +1,90 @@
 <div class="profile-container">
-  
-  <!-- Tarjeta principal de información del usuario -->
+  <!-- tarjeta principal de informacion del usuario -->
   <section class="profile-header-card">
-    <!-- Banner de fondo -->
     <div class="cover-photo"></div>
     
     <div class="profile-details">
-      <!-- Foto y botón de editar -->
+      <!-- foto y boton -->
       <div class="avatar-wrapper">
-        <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="profile-avatar">
+        <img [src]="usuarioActual?.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="profile-avatar">
         <button class="btn-edit">Editar Perfil</button>
       </div>
 
-      <!-- Nombres -->
+      <!-- datos dinamicos -->
       <div class="user-names">
-        <h2>Matías Goncalves</h2>
-        <span class="username">@mati.test</span>
+        <h2>{{ usuarioActual?.nombre }} {{ usuarioActual?.apellido }}</h2>
+        <span class="username">{{ usuarioActual?.email }}</span>
       </div>
 
-      <!-- Biografía -->
       <p class="bio">
-        Desarrollador Full Stack | Estudiante en UTN 💻<br>
-        Creador de Orbit 🚀
+        {{ usuarioActual?.descripcionBreve || 'Desarrollador Full Stack | Estudiante en UTN' }}
       </p>
 
-      <!-- Estadísticas -->
       <div class="stats">
-        <span><strong>142</strong> Siguiendo</span>
-        <span><strong>10.5K</strong> Seguidores</span>
+        <span><strong>0</strong> Siguiendo</span>
+        <span><strong>0</strong> Seguidores</span>
       </div>
     </div>
   </section>
 
-  <!-- Pestañas de navegación interna del perfil -->
+  <!-- pestañas -->
   <div class="profile-tabs">
-    <button class="tab-btn active">Publicaciones</button>
-    <button class="tab-btn">Me gusta</button>
+    <button class="tab-btn" [class.active]="pestanaActiva === 'publicaciones'" (click)="cambiarPestana('publicaciones')">Publicaciones</button>
+    <button class="tab-btn" [class.active]="pestanaActiva === 'likes'" (click)="cambiarPestana('likes')">Me gusta</button>
   </div>
 
-  <!-- Feed de publicaciones propias (reutilizamos el estilo) -->
-  <article class="post-card">
-    <div class="post-header">
-      <img src="/android-chrome-192x192.png" alt="Foto de perfil" class="user-avatar">
-      <div class="user-info">
-        <strong>Matías Goncalves</strong>
-        <span>@mati.test · 24 de Oct</span>
+  <!-- FEED DE PUBLICACIONES PROPIAS -->
+  @if (pestanaActiva === 'publicaciones') {
+    @for (post of misPublicaciones; track post._id) {
+      <article class="post-card">
+        <div class="post-header">
+          <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+          <div class="user-info">
+            <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
+            <span>{{ post.autor.email }} • {{ post.createdAt | date:'short' }}</span>
+          </div>
+          
+          <button class="delete-btn" (click)="eliminar(post._id)">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </div>
+        
+        <div class="post-content">
+          <p>{{ post.descripcion }}</p>
+          @if (post.imagenUrl) {
+            <img [src]="post.imagenUrl" class="post-image">
+          }
+        </div>
+        
+        <div class="post-footer">
+          <button class="interaction-btn heart-btn" 
+                  [class.liked]="post.meGustas.includes(usuarioActual?._id)"
+                  (click)="toggleLike(post)">
+            <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActual?._id)">favorite</span>
+            <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
+          </button>
+          
+          <button class="interaction-btn comment-btn">
+            <span class="material-symbols-outlined">chat_bubble</span>
+            <span>0</span>
+          </button>
+        </div>
+        <div class="comments-section">
+        <p class="empty-comments-text">
+          Aún no hay comentarios en esta publicación.
+        </p>
       </div>
-    </div>
-    
-    <div class="post-content">
-      <p>Probando la nueva interfaz de perfil de Orbit. ¡El maquetado está quedando re bien! </p>
-    </div>
-    
-    <div class="post-footer">
-      <button class="interaction-btn heart-btn">
-        <span class="material-symbols-outlined">favorite</span>
-        <span>45</span>
-      </button>
-      <button class="interaction-btn comment-btn">
-        <span class="material-symbols-outlined">chat_bubble</span>
-        <span>5</span>
-      </button>
-      <button class="interaction-btn share-btn">
-        <span class="material-symbols-outlined">share</span>
-      </button>
-    </div>
-  </article>
-
+      </article>
+    } @empty {
+      <p style="text-align: center; color: #8fa0b5; margin-top: 2rem;">Aún no tenés publicaciones.</p>
+    }
+  }
 </div>
+
+<!-- Modal de confirmación para eliminar -->
+@if (mostrarModalEliminar) {
+  <app-confirm-modal
+    mensaje="¿Seguro que querés eliminar tu publicación?"
+    (respuesta)="onConfirmarEliminar($event)">
+  </app-confirm-modal>
+}

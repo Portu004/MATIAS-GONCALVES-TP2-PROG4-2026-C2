@@ -37,6 +37,7 @@ onSubmit() {
       next: (usuarioAtenticado) => {
         // si el backend responde, lo mandamos derecho al muro de Orbit
         console.log('Login exitoso', usuarioAtenticado);
+        localStorage.setItem('usuario_logueado', JSON.stringify(usuarioAtenticado));
         this.router.navigate(['/publicaciones']);
       },
       error: (error) => {

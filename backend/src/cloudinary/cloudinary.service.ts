@@ -2,6 +2,11 @@ import { Injectable } from '@nestjs/common';
 import { v2 as cloudinary } from 'cloudinary';
 import * as streamifier from 'streamifier';
 
+export interface UploadOptions {
+  folder?: string;
+  transformation?: Record<string, any>[];
+}
+
 @Injectable()
 export class CloudinaryService {
   constructor() {
@@ -12,10 +17,15 @@ export class CloudinaryService {
     });
   }
 
-  uploadImage(file: Express.Multer.File): Promise<any> {
+  uploadImage(file: Express.Multer.File, options: UploadOptions = {}): Promise<any> {
+    const { folder = 'orbit_perfiles', transformation } = options;
+
     return new Promise((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
-        { folder: 'orbit_perfiles' },
+        {
+          folder,
+          transformation
+        },
         (error, result) => {
           if (error) return reject(error);
           resolve(result);
