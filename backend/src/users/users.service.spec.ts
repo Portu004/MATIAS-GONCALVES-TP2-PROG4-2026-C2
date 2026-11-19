@@ -1,12 +1,18 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { getModelToken } from '@nestjs/mongoose';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { UsersService } from './users.service.js';
+import { User } from './schemas/user.schema.js';
 
 describe('UsersService', () => {
   let service: UsersService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [UsersService],
+      providers: [
+        UsersService,
+        { provide: getModelToken(User.name), useValue: {} },
+      ],
     }).compile();
 
     service = module.get<UsersService>(UsersService);

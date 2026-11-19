@@ -1,24 +1,25 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PublicacionesService } from '../../services/publicaciones';
-import { DatePipe, NgStyle } from '@angular/common';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { PublicacionCardComponent } from '../../components/publicacion-card/publicacion-card';
 
 @Component({
   selector: 'app-publicaciones',
-  imports: [FormsModule, DatePipe, NgStyle, ConfirmModalComponent, PublicacionCardComponent],
+  imports: [FormsModule,ConfirmModalComponent, PublicacionCardComponent],
   templateUrl: './publicaciones.html',
   styleUrl: './publicaciones.scss',
 })
 export class Publicaciones implements OnInit {
   publicaciones: any[] = [];
+  nuevoTitulo: string = '';
   nuevaPublicacionTexto: string = '';
   usuarioActual: any;
   archivoSeleccionado: File | null = null;
 
   limit = 8;
   offset = 0;
+  totalPublicaciones = 0;
   ordenActual = 'fecha';
 
   // modal de confirmacion
@@ -26,6 +27,10 @@ export class Publicaciones implements OnInit {
   publicacionAEliminar: string | null = null;
 
   constructor(private publicacionesService: PublicacionesService, private cdr: ChangeDetectorRef) {}
+
+  get hayMasPublicaciones(): boolean {
+    return this.publicaciones.length < this.totalPublicaciones;
+  }
 
   ngOnInit(): void {
     const userStr = localStorage.getItem('usuario_logueado');
@@ -40,28 +45,30 @@ export class Publicaciones implements OnInit {
       .subscribe({
         next: (res) => {
           this.publicaciones = res.publicaciones;
+          this.totalPublicaciones = res.total;
           this.cdr.detectChanges();
         },
-        error: (err) => console.error('Error al cargar publicaciones', err)
+        error: (err) => console.error('Error al cargar publicaciones', err),
       });
   }
 
-cargarMasPublicaciones() {
-    this.offset += this.limit; // avanzo a la siguiente pagina 
+  cargarMasPublicaciones() {
+    if (!this.hayMasPublicaciones) return;
+
+    this.offset += this.limit;
 
     this.publicacionesService.obtenerPublicaciones(this.limit, this.offset, this.ordenActual)
       .subscribe({
         next: (res) => {
+          this.totalPublicaciones = res.total;
           if (res.publicaciones.length > 0) {
-            // el array viejo con los resultados nuevos
             this.publicaciones = [...this.publicaciones, ...res.publicaciones];
             this.cdr.detectChanges();
           }
         },
-        error: (err) => console.error('Error al cargar más publicaciones', err)
+        error: (err) => console.error('Error al cargar más publicaciones', err),
       });
   }
-
 
   cambiarOrden(nuevoOrden: string) {
     this.ordenActual = nuevoOrden;
@@ -74,12 +81,12 @@ cargarMasPublicaciones() {
   }
 
   publicar() {
-    if (!this.nuevaPublicacionTexto.trim()) return;
+    if (!this.nuevoTitulo.trim() || !this.nuevaPublicacionTexto.trim()) return;
 
     const formData = new FormData();
-    formData.append('descripcion', this.nuevaPublicacionTexto);
-    formData.append('titulo', 'Sin título'); 
-    formData.append('autor', this.usuarioActual._id); 
+    formData.append('titulo', this.nuevoTitulo.trim());
+    formData.append('descripcion', this.nuevaPublicacionTexto.trim());
+    formData.append('autor', this.usuarioActual._id);
 
     if (this.archivoSeleccionado) {
       formData.append('file', this.archivoSeleccionado);
@@ -87,11 +94,13 @@ cargarMasPublicaciones() {
 
     this.publicacionesService.crearPublicacion(formData).subscribe({
       next: () => {
+        this.nuevoTitulo = '';
         this.nuevaPublicacionTexto = '';
         this.archivoSeleccionado = null;
+        this.offset = 0;
         this.cargarPublicaciones();
       },
-      error: (err) => console.error('Error al publicar', err)
+      error: (err) => console.error('Error al publicar', err),
     });
   }
 

@@ -169,5 +169,14 @@
     &:active {
       transform: scale(0.98); 
     }
+
+    &:disabled {
+      border-color: #a0aabf;
+      color: #8fa0b5;
+      background-color: transparent;
+      cursor: not-allowed;
+      opacity: 0.6;
+      transform: none;
+    }
   }
 }

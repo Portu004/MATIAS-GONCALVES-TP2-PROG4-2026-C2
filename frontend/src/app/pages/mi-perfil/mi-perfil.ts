@@ -1,11 +1,11 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { DatePipe, NgStyle } from '@angular/common';
+import { DatePipe} from '@angular/common';
 import { PublicacionesService } from '../../services/publicaciones'; 
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [DatePipe, NgStyle, ConfirmModalComponent], 
+  imports: [DatePipe, ConfirmModalComponent], 
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.scss',
 })

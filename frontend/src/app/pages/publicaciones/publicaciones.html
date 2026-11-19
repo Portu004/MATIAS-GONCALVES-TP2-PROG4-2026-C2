@@ -19,6 +19,12 @@
     </div>
     
     <div class="post-input-area">
+      <input
+        type="text"
+        [(ngModel)]="nuevoTitulo"
+        placeholder="Título de la publicación"
+        class="form-control mb-2"
+      />
       <textarea [(ngModel)]="nuevaPublicacionTexto" placeholder="¿Qué está pasando en tu órbita?"></textarea>
       <div class="post-actions">
         <div class="media-buttons">
@@ -50,8 +56,8 @@
 </div>
 
 <div class="load-more-container">
-  <button class="load-more-btn" (click)="cargarMasPublicaciones()">
-    Cargar más publicaciones
+  <button class="load-more-btn" (click)="cargarMasPublicaciones()" [disabled]="!hayMasPublicaciones">
+    {{ hayMasPublicaciones ? 'Cargar más publicaciones' : 'No hay más publicaciones' }}
   </button>
 </div>
 
