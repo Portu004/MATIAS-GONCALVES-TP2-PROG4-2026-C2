@@ -45,4 +45,10 @@ darLike(idPublicacion: string, usuarioId: string): Observable<any> {
 quitarLike(idPublicacion: string, usuarioId: string): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${idPublicacion}/like?usuarioId=${usuarioId}`);
   }
+
+obtenerPublicacionPorId(idPublicacion: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/${idPublicacion}`);
+  }
+
+
 }
