@@ -173,4 +173,24 @@ export class PublicacionesService {
 
     return publicacionActualizada;
   }
+
+async obtenerPorId(id: string) {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const publicacion = await this.publicacionModel
+      .findOne({ _id: id, activo: true })
+      .populate('autor', 'nombre apellido nombreUsuario imagenPerfilUrl')
+      .exec();
+
+    if (!publicacion) {
+      throw new NotFoundException('Publicación no encontrada');
+    }
+
+    return publicacion;
+  }
+
+
+
 }

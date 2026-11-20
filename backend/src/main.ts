@@ -5,7 +5,12 @@ import { AppModule } from './app.module.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
-  app.enableCors(); // para que Angular se pueda comunicar
+  app.enableCors({
+    origin: [
+      'http://localhost:4200',
+      'https://matias-goncalves-tp-2-prog-4-2026-c.vercel.app', 
+    ],
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({

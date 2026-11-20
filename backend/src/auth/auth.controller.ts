@@ -12,6 +12,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { Throttle } from '@nestjs/throttler';
 
 @Controller('auth')
 export class AuthController {
@@ -24,6 +25,7 @@ export class AuthController {
     return bodyToken || '';
   }
 
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
   @Post('registro')
   @UseInterceptors(FileInterceptor('file'))
   registrar(
@@ -33,6 +35,7 @@ export class AuthController {
     return this.authService.register(body, file);
   }
 
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   login(@Body() body: LoginDto) {

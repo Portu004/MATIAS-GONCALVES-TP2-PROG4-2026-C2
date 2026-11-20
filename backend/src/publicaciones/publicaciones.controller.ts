@@ -2,10 +2,20 @@ import { Controller, Post, Param , Delete , Get, Body, UploadedFile, UseIntercep
 import { FileInterceptor } from '@nestjs/platform-express';
 import { PublicacionesService } from './publicaciones.service.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
+
+@UseGuards(JwtAuthGuard)
 @Controller('publicaciones')
 export class PublicacionesController {
   constructor(private readonly publicacionesService: PublicacionesService) {}
+
+
+  @Get(':id')
+  async obtenerPublicacionPorId(@Param('id') id: string) {
+    return this.publicacionesService.obtenerPorId(id);
+  }
 
   @Post()
   @UseInterceptors(FileInterceptor('file')) 
