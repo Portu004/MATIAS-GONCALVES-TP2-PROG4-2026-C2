@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { PublicacionesService } from '../../services/publicaciones';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { PublicacionCardComponent } from '../../components/publicacion-card/publicacion-card';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-publicaciones',
@@ -26,20 +27,17 @@ export class Publicaciones implements OnInit {
   mostrarModalEliminar = false;
   publicacionAEliminar: string | null = null;
 
-  constructor(private publicacionesService: PublicacionesService, private cdr: ChangeDetectorRef) {}
+  constructor(private publicacionesService: PublicacionesService,private authService: AuthService, private cdr: ChangeDetectorRef) {}
 
   get hayMasPublicaciones(): boolean {
     return this.publicaciones.length < this.totalPublicaciones;
   }
 
   ngOnInit(): void {
-    const userStr = localStorage.getItem('usuario_logueado');
-    if (userStr) {
-      this.usuarioActual = JSON.parse(userStr);
-    }
+    this.usuarioActual = this.authService.usuarioActual();
     this.cargarPublicaciones();
   }
-
+  
   cargarPublicaciones() {
     this.publicacionesService.obtenerPublicaciones(this.limit, this.offset, this.ordenActual)
       .subscribe({

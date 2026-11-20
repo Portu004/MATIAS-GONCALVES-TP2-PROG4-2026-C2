@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { DatePipe} from '@angular/common';
 import { PublicacionesService } from '../../services/publicaciones'; 
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-mi-perfil',
@@ -20,13 +21,13 @@ export class MiPerfil implements OnInit {
 
   constructor(
     private publicacionesService: PublicacionesService,
+    private authService: AuthService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    const userStr = localStorage.getItem('usuario_logueado');
-    if (userStr) {
-      this.usuarioActual = JSON.parse(userStr);
+    this.usuarioActual = this.authService.usuarioActual();
+    if (this.usuarioActual) {
       this.cargarMisPublicaciones();
     }
   }
