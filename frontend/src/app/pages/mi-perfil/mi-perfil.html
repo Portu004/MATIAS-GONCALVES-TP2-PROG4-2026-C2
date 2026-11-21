@@ -51,7 +51,7 @@
           </button>
         </div>
         
-        <div class="post-content">
+        <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
           <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
           <p>{{ post.descripcion }}</p>
           @if (post.imagenUrl) {
@@ -67,16 +67,12 @@
             <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
           </button>
           
-          <button class="interaction-btn comment-btn">
+          <button class="interaction-btn comment-btn" [routerLink]="['/publicaciones', post._id]">
             <span class="material-symbols-outlined">chat_bubble</span>
-            <span>0</span>
+            <span>Ver comentarios</span>
           </button>
         </div>
-        <div class="comments-section">
-        <p class="empty-comments-text">
-          Aún no hay comentarios en esta publicación.
-        </p>
-      </div>
+      
       </article>
     } @empty {
       <p style="text-align: center; color: #8fa0b5; margin-top: 2rem;">Aún no tenés publicaciones.</p>

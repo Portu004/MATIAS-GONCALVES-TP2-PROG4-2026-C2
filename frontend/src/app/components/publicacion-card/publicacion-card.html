@@ -13,7 +13,7 @@
     }
   </div>
   
-  <div class="post-content">
+  <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
     <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
     <p>{{ post.descripcion }}</p>
     
@@ -30,9 +30,9 @@
       <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
     </button>
     
-    <button class="interaction-btn comment-btn">
+    <button class="interaction-btn comment-btn" [routerLink]="['/publicaciones', post._id]">
       <span class="material-symbols-outlined">chat_bubble</span>
-      <span>0</span>
+      <span>Ver comentarios</span>
     </button>
   </div>
 </article>

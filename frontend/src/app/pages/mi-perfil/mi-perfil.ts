@@ -3,10 +3,11 @@ import { DatePipe} from '@angular/common';
 import { PublicacionesService } from '../../services/publicaciones'; 
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { AuthService } from '../../services/auth';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [DatePipe, ConfirmModalComponent], 
+  imports: [DatePipe, ConfirmModalComponent, RouterLink], 
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.scss',
 })

@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { JwtService } from '@nestjs/jwt';
 import { PublicacionesController } from './publicaciones.controller.js';
 import { PublicacionesService } from './publicaciones.service.js';
 
@@ -11,6 +12,13 @@ describe('PublicacionesController', () => {
       controllers: [PublicacionesController],
       providers: [
         { provide: PublicacionesService, useValue: {} },
+        {
+          provide: JwtService,
+          useValue: {
+            verifyAsync: vi.fn(),
+            sign: vi.fn(),
+          },
+        },
       ],
     }).compile();
 

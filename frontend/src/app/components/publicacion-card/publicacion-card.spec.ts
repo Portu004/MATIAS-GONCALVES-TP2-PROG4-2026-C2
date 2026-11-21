@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { PublicacionCardComponent } from './publicacion-card';
 
 describe('PublicacionCardComponent', () => {
@@ -8,19 +10,26 @@ describe('PublicacionCardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PublicacionCardComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PublicacionCardComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('post', {
-      _id: '1',
-      titulo: 'Prueba',
-      descripcion: 'Texto',
-      autor: { nombre: 'Test', apellido: 'User', nombreUsuario: 'testuser' },
+    component.post = {
+      _id: 'pub-1',
+      titulo: 'Título de prueba',
+      descripcion: 'Descripción de prueba',
+      createdAt: new Date().toISOString(),
       meGustas: [],
       cantidadLikes: 0,
-      createdAt: new Date().toISOString(),
-    });
+      autor: {
+        _id: 'user-1',
+        nombre: 'Matías',
+        apellido: 'Gonçalves',
+        nombreUsuario: 'portu',
+      },
+    };
+    component.usuarioActualId = 'user-1';
     fixture.detectChanges();
   });
 
