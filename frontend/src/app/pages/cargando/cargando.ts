@@ -11,16 +11,29 @@ import { AuthService } from '../../services/auth';
 export class CargandoComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly DURACION_MINIMA_MS = 1500; 
 
   ngOnInit(): void {
+    const inicio = Date.now();
+
+    const ejecutarConDelay = (accion: () => void) => {
+      const transcurrido = Date.now() - inicio;
+      const restante = Math.max(0, this.DURACION_MINIMA_MS - transcurrido);
+      setTimeout(accion, restante);
+    };
+
     if (!this.authService.estaAutenticado()) {
-      this.router.navigate(['/login']);
+      ejecutarConDelay(() => this.router.navigate(['/login']));
       return;
     }
 
     this.authService.autorizar().subscribe({
-      next: () => this.router.navigate(['/publicaciones']),
-      error: () => this.authService.cerrarSesion(),
+      next: () => {
+        ejecutarConDelay(() => this.router.navigate(['/publicaciones']));
+      },
+      error: () => {
+        ejecutarConDelay(() => this.authService.cerrarSesion());
+      },
     });
   }
 }

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { CargandoComponent } from './cargando';
 import { AuthService } from '../../services/auth';
 
@@ -15,6 +15,8 @@ describe('CargandoComponent', () => {
   };
 
   beforeEach(async () => {
+    vi.useFakeTimers();
+
     authServiceMock = {
       estaAutenticado: vi.fn(),
       autorizar: vi.fn(),
@@ -33,11 +35,16 @@ describe('CargandoComponent', () => {
     vi.spyOn(router, 'navigate').mockResolvedValue(true);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('debería redirigir a /login si no hay token guardado', () => {
     authServiceMock.estaAutenticado.mockReturnValue(false);
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
+    vi.advanceTimersByTime(1200);
 
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
     expect(authServiceMock.autorizar).not.toHaveBeenCalled();
@@ -49,6 +56,7 @@ describe('CargandoComponent', () => {
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
+    vi.advanceTimersByTime(1200);
 
     expect(authServiceMock.autorizar).toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/publicaciones']);
@@ -60,6 +68,7 @@ describe('CargandoComponent', () => {
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
+    vi.advanceTimersByTime(1200);
 
     expect(authServiceMock.cerrarSesion).toHaveBeenCalled();
   });
