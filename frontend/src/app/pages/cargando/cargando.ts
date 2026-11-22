@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
 
 @Component({
@@ -11,10 +11,16 @@ import { AuthService } from '../../services/auth';
 export class CargandoComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly DURACION_MINIMA_MS = 1500; 
+  private readonly route = inject(ActivatedRoute);
+  private readonly DURACION_MINIMA_MS = 1500;
 
   ngOnInit(): void {
     const inicio = Date.now();
+    const volverA = this.route.snapshot.queryParamMap.get('volverA');
+    const destino =
+      volverA?.startsWith('/') && !volverA.startsWith('//')
+        ? volverA
+        : '/publicaciones';
 
     const ejecutarConDelay = (accion: () => void) => {
       const transcurrido = Date.now() - inicio;
@@ -29,7 +35,7 @@ export class CargandoComponent implements OnInit {
 
     this.authService.autorizar().subscribe({
       next: () => {
-        ejecutarConDelay(() => this.router.navigate(['/publicaciones']));
+        ejecutarConDelay(() => this.router.navigateByUrl(destino));
       },
       error: () => {
         ejecutarConDelay(() => this.authService.cerrarSesion());

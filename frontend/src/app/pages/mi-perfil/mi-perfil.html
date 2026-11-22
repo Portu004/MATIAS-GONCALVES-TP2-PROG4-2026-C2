@@ -1,16 +1,12 @@
 <div class="profile-container">
-  <!-- tarjeta principal de informacion del usuario -->
   <section class="profile-header-card">
     <div class="cover-photo"></div>
-    
+
     <div class="profile-details">
-      <!-- foto y boton -->
       <div class="avatar-wrapper">
         <img [src]="usuarioActual?.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="profile-avatar">
-        <button class="btn-edit">Editar Perfil</button>
       </div>
 
-      <!-- datos dinamicos -->
       <div class="user-names">
         <h2>{{ usuarioActual?.nombre }} {{ usuarioActual?.apellido }}</h2>
         <span class="username">&#64;{{ usuarioActual?.nombreUsuario }} • {{ usuarioActual?.correo }}</span>
@@ -29,61 +25,62 @@
     </div>
   </section>
 
-  <!-- pestañas -->
   <div class="profile-tabs">
-    <button class="tab-btn" [class.active]="pestanaActiva === 'publicaciones'" (click)="cambiarPestana('publicaciones')">Publicaciones</button>
-    <button class="tab-btn" [class.active]="pestanaActiva === 'likes'" (click)="cambiarPestana('likes')">Me gusta</button>
+    <button class="tab-btn active">Publicaciones</button>
   </div>
 
-  <!-- FEED DE PUBLICACIONES PROPIAS -->
-  @if (pestanaActiva === 'publicaciones') {
-    @for (post of misPublicaciones; track post._id) {
-      <article class="post-card">
-        <div class="post-header">
-          <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
-          <div class="user-info">
-            <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
-            <span>{{ post.autor.correo }} • {{ post.createdAt | date:'short' }}</span>
-          </div>
-          
-          <button class="delete-btn" (click)="eliminar(post._id)">
-            <span class="material-symbols-outlined">delete</span>
-          </button>
+  @for (post of misPublicaciones; track post._id) {
+    <article class="post-card">
+      <div class="post-header">
+        <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+        <div class="user-info">
+          <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
+          <span>{{ post.autor.correo }} • {{ post.createdAt | date:'short' }}</span>
         </div>
-        
-        <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
-          <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
-          <p>{{ post.descripcion }}</p>
-          @if (post.imagenUrl) {
-            <img [src]="post.imagenUrl" class="post-image">
-          }
-        </div>
-        
-        <div class="post-footer">
-          <button class="interaction-btn heart-btn" 
-                  [class.liked]="post.meGustas.includes(usuarioActual?._id)"
-                  (click)="toggleLike(post)">
-            <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActual?._id)">favorite</span>
-            <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
-          </button>
-          
-          <button class="interaction-btn comment-btn" [routerLink]="['/publicaciones', post._id]">
-            <span class="material-symbols-outlined">chat_bubble</span>
-            <span>Ver comentarios</span>
-          </button>
-        </div>
-      
-      </article>
-    } @empty {
-      <p style="text-align: center; color: #8fa0b5; margin-top: 2rem;">Aún no tenés publicaciones.</p>
-    }
+
+        <button class="delete-btn" (click)="eliminar(post._id)">
+          <span class="material-symbols-outlined">delete</span>
+        </button>
+      </div>
+
+      <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
+        <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
+        <p>{{ post.descripcion }}</p>
+        @if (post.imagenUrl) {
+          <img [src]="post.imagenUrl" class="post-image">
+        }
+      </div>
+
+      <div class="post-footer">
+        <button class="interaction-btn heart-btn"
+                [class.liked]="post.meGustas.includes(usuarioActual?._id)"
+                (click)="toggleLike(post)">
+          <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActual?._id)">favorite</span>
+          <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
+        </button>
+
+        <button class="interaction-btn comment-btn" [routerLink]="['/publicaciones', post._id]">
+          <span class="material-symbols-outlined">chat_bubble</span>
+          <span>Ver comentarios</span>
+        </button>
+      </div>
+    </article>
+  } @empty {
+    <p style="text-align: center; color: #8fa0b5; margin-top: 2rem;">Aún no tenés publicaciones.</p>
   }
 </div>
 
-<!-- Modal de confirmación para eliminar -->
 @if (mostrarModalEliminar) {
   <app-confirm-modal
     mensaje="¿Seguro que querés eliminar tu publicación?"
     (respuesta)="onConfirmarEliminar($event)">
+  </app-confirm-modal>
+}
+
+@if (mensajeError) {
+  <app-confirm-modal
+    [mensaje]="mensajeError"
+    [soloAceptar]="true"
+    (respuesta)="mensajeError = null">
   </app-confirm-modal>
 }

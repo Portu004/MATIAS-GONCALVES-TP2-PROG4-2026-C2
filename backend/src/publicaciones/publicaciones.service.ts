@@ -14,7 +14,11 @@ export class PublicacionesService {
     private cloudinaryService: CloudinaryService,
   ) {}
 
-  async crear(crearPublicacionDto: CrearPublicacionDto, file?: Express.Multer.File) {
+  async crear(
+    crearPublicacionDto: CrearPublicacionDto,
+    autorId: string,
+    file?: Express.Multer.File,
+  ) {
     try {
       let imagenUrl = null;
 
@@ -28,12 +32,12 @@ export class PublicacionesService {
 
       const nuevaPublicacion = new this.publicacionModel({
         ...crearPublicacionDto,
+        autor: autorId,
         imagenUrl,
       });
 
       return await nuevaPublicacion.save();
     } catch (error) {
-      // Si ya es una excepción HTTP de Nest, la dejamos pasar sin convertirla en 500
       if (error instanceof HttpException) {
         throw error;
       }
@@ -51,7 +55,7 @@ export class PublicacionesService {
       filtro.autor = usuarioId;
     }
 
-    const limitSeguro = Number.isNaN(limit) || limit <= 0 ? 10 : limit;
+    const limitSeguro = Math.min(Number.isNaN(limit) || limit <= 0 ? 10 : limit, 50);
     const offsetSeguro = Number.isNaN(offset) || offset < 0 ? 0 : offset;
 
     let sortQuery: any = { createdAt: -1 };

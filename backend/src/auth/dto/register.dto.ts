@@ -14,6 +14,9 @@ export class RegisterDto {
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[^@\s]+$/, {
+    message: 'El nombre de usuario no puede contener @ ni espacios',
+  })
   nombreUsuario: string;
 
   @IsString()

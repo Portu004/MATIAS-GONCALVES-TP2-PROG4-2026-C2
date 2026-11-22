@@ -18,9 +18,12 @@ export class AuthService {
   private readonly AVISO_ANTES_DE_VENCER_MS = 5 * 60 * 1000; // Avisa 5 min antes (a los 10 min)
   private timerAviso: ReturnType<typeof setTimeout> | null = null;
   private timerExpiracion: ReturnType<typeof setTimeout> | null = null;
+  private intervaloContador: ReturnType<typeof setInterval> | null = null;
 
   readonly usuarioActual = signal<any | null>(this.leerUsuarioGuardado());
   readonly mostrarAvisoSesion = signal<boolean>(false);
+  readonly sesionVerificada = signal<boolean>(false);
+  readonly segundosRestantes = signal<number | null>(null);
 
   constructor() {
     if (this.estaAutenticado()) {
@@ -43,10 +46,12 @@ export class AuthService {
   autorizar(): Observable<any> {
     return this.http.post(`${this.apiUrl}/autorizar`, {}).pipe(
       tap((res: any) => {
-        if (res?.usuario) {
-          localStorage.setItem(this.USER_KEY, JSON.stringify(res.usuario));
-          this.usuarioActual.set(res.usuario);
+        const usuario = res?.usuario ?? res;
+        if (usuario) {
+          localStorage.setItem(this.USER_KEY, JSON.stringify(usuario));
+          this.usuarioActual.set(usuario);
         }
+        this.sesionVerificada.set(true);
         this.iniciarTemporizadorSesion();
       }),
     );
@@ -76,6 +81,8 @@ export class AuthService {
   limpiarSesion(): void {
     this.limpiarTimers();
     this.mostrarAvisoSesion.set(false);
+    this.sesionVerificada.set(false);
+    this.segundosRestantes.set(null);
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
     this.usuarioActual.set(null);
@@ -100,6 +107,8 @@ export class AuthService {
       return;
     }
 
+    this.iniciarContadorVisible(expMs);
+
     const tiempoParaAvisoMs = Math.max(0, restanteMs - this.AVISO_ANTES_DE_VENCER_MS);
 
     this.timerAviso = setTimeout(() => {
@@ -111,6 +120,13 @@ export class AuthService {
     }, restanteMs);
   }
 
+  private iniciarContadorVisible(expMs: number): void {
+    const actualizar = () =>
+      this.segundosRestantes.set(Math.max(0, Math.floor((expMs - Date.now()) / 1000)));
+    actualizar();
+    this.intervaloContador = setInterval(actualizar, 1000);
+  }
+
   private limpiarTimers(): void {
     if (this.timerAviso) {
       clearTimeout(this.timerAviso);
@@ -119,6 +135,10 @@ export class AuthService {
     if (this.timerExpiracion) {
       clearTimeout(this.timerExpiracion);
       this.timerExpiracion = null;
+    }
+    if (this.intervaloContador) {
+      clearInterval(this.intervaloContador);
+      this.intervaloContador = null;
     }
   }
 
@@ -136,6 +156,7 @@ export class AuthService {
     const token = res?.token ?? res?.access_token;
     if (token) {
       localStorage.setItem(this.TOKEN_KEY, token);
+      this.sesionVerificada.set(true);
       this.iniciarTemporizadorSesion();
     }
     if (res?.usuario) {

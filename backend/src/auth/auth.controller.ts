@@ -7,6 +7,7 @@ import {
   UploadedFile,
   HttpCode,
   HttpStatus,
+  BadRequestException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service.js';
@@ -25,9 +26,22 @@ export class AuthController {
     return bodyToken || '';
   }
 
-  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('registro')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
+      fileFilter: (_req, file, cb) => {
+        if (!/^image\/(jpeg|png|webp|gif)$/.test(file.mimetype)) {
+          return cb(
+            new BadRequestException('Solo se permiten imágenes (JPEG, PNG, WEBP o GIF)'),
+            false,
+          );
+        }
+        cb(null, true);
+      },
+    }),
+  )
   registrar(
     @Body() body: RegisterDto,
     @UploadedFile() file?: Express.Multer.File,
@@ -35,7 +49,7 @@ export class AuthController {
     return this.authService.register(body, file);
   }
 
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   login(@Body() body: LoginDto) {

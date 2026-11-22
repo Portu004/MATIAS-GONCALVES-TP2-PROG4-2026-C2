@@ -9,6 +9,8 @@
 @if (authService.mostrarAvisoSesion()) {
   <app-confirm-modal
     mensaje="Quedan 5 minutos para que expire tu sesión. ¿Querés extenderla?"
+    textoConfirmar="Sí, extender"
+    textoCancelar="No, gracias"
     (respuesta)="responderAvisoSesion($event)">
   </app-confirm-modal>
 }

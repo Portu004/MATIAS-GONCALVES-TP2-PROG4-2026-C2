@@ -101,7 +101,7 @@ export class AuthService {
 
     try {
       const payload = await this.jwtService.verifyAsync(token);
-      const user = await this.usersService.findByUsernameOrEmail(payload.correo);
+      const user = await this.usersService.findById(payload.sub);
 
       if (!user) {
         throw new UnauthorizedException('Usuario no encontrado');

@@ -15,6 +15,7 @@ describe('AuthService', () => {
   let service: AuthService;
   let usersService: {
     findByUsernameOrEmail: ReturnType<typeof vi.fn>;
+    findById: ReturnType<typeof vi.fn>;
     create: ReturnType<typeof vi.fn>;
   };
   let cloudinaryService: {
@@ -38,6 +39,7 @@ describe('AuthService', () => {
   beforeEach(async () => {
     usersService = {
       findByUsernameOrEmail: vi.fn(),
+      findById: vi.fn(),
       create: vi.fn(),
     };
 
@@ -155,7 +157,7 @@ describe('AuthService', () => {
         nombreUsuario: mockUserBase.nombreUsuario,
         perfil: 'usuario',
       });
-      usersService.findByUsernameOrEmail.mockResolvedValue({
+      usersService.findById.mockResolvedValue({
         toObject: () => ({ ...mockUserBase, contrasena: 'secret' }),
       });
 

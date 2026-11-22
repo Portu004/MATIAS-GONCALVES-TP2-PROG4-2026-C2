@@ -33,6 +33,7 @@ describe('CargandoComponent', () => {
 
     router = TestBed.inject(Router);
     vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
   });
 
   afterEach(() => {
@@ -59,7 +60,7 @@ describe('CargandoComponent', () => {
     vi.runAllTimers();
 
     expect(authServiceMock.autorizar).toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/publicaciones']);
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/publicaciones');
   });
 
   it('debería cerrar sesión si autorizar falla con 401', () => {

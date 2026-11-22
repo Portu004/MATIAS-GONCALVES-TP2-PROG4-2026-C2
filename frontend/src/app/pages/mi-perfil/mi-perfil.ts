@@ -1,29 +1,28 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { DatePipe} from '@angular/common';
-import { PublicacionesService } from '../../services/publicaciones'; 
+import { DatePipe } from '@angular/common';
+import { PublicacionesService } from '../../services/publicaciones';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { AuthService } from '../../services/auth';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [DatePipe, ConfirmModalComponent, RouterLink], 
+  imports: [DatePipe, ConfirmModalComponent, RouterLink],
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.scss',
 })
 export class MiPerfil implements OnInit {
   usuarioActual: any;
   misPublicaciones: any[] = [];
-  pestanaActiva: string = 'publicaciones';
 
-  // modal de confirmacion
   mostrarModalEliminar = false;
   publicacionAEliminar: string | null = null;
+  mensajeError: string | null = null;
 
   constructor(
     private publicacionesService: PublicacionesService,
     private authService: AuthService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -34,24 +33,33 @@ export class MiPerfil implements OnInit {
   }
 
   cargarMisPublicaciones() {
-    // limit, offset, orden y como 4to parametro el ID del usuario actual
-    this.publicacionesService.obtenerPublicaciones(3, 0, 'fecha', this.usuarioActual._id).subscribe({
-      next: (res) => {
-        // el backend ya filtro y limito, le asigno la respuesta
-        this.misPublicaciones = res.publicaciones;
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error('Error al cargar mi perfil', err)
-    });
+    this.publicacionesService
+      .obtenerPublicaciones(3, 0, 'fecha', this.usuarioActual._id)
+      .subscribe({
+        next: (res) => {
+          this.misPublicaciones = res.publicaciones;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.mensajeError = 'No se pudieron cargar tus publicaciones.';
+          this.cdr.detectChanges();
+        },
+      });
   }
 
   toggleLike(publicacion: any) {
     const yaDioLike = publicacion.meGustas.includes(this.usuarioActual?._id);
-    if (yaDioLike) {
-      this.publicacionesService.quitarLike(publicacion._id, this.usuarioActual._id).subscribe(() => this.cargarMisPublicaciones());
-    } else {
-      this.publicacionesService.darLike(publicacion._id, this.usuarioActual._id).subscribe(() => this.cargarMisPublicaciones());
-    }
+    const peticion$ = yaDioLike
+      ? this.publicacionesService.quitarLike(publicacion._id)
+      : this.publicacionesService.darLike(publicacion._id);
+
+    peticion$.subscribe({
+      next: () => this.cargarMisPublicaciones(),
+      error: () => {
+        this.mensajeError = 'No se pudo actualizar el me gusta.';
+        this.cdr.detectChanges();
+      },
+    });
   }
 
   eliminar(publicacionId: string) {
@@ -61,15 +69,15 @@ export class MiPerfil implements OnInit {
 
   onConfirmarEliminar(confirmado: boolean) {
     if (confirmado && this.publicacionAEliminar) {
-      this.publicacionesService.eliminarPublicacion(this.publicacionAEliminar, this.usuarioActual._id).subscribe(() => {
-        this.cargarMisPublicaciones();
+      this.publicacionesService.eliminarPublicacion(this.publicacionAEliminar).subscribe({
+        next: () => this.cargarMisPublicaciones(),
+        error: () => {
+          this.mensajeError = 'No se pudo eliminar la publicación.';
+          this.cdr.detectChanges();
+        },
       });
     }
     this.mostrarModalEliminar = false;
     this.publicacionAEliminar = null;
-  }
-
-  cambiarPestana(pestana: string) {
-    this.pestanaActiva = pestana;
   }
 }

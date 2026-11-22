@@ -31,14 +31,17 @@ export class ComentariosService {
       throw new NotFoundException('Publicación no encontrada');
     }
 
+    const limitSeguro = Math.min(Number.isNaN(limit) || limit <= 0 ? 5 : limit, 50);
+    const offsetSeguro = Number.isNaN(offset) || offset < 0 ? 0 : offset;
+
     const filtro = { publicacion: new Types.ObjectId(publicacionId) };
 
     const [comentarios, total] = await Promise.all([
       this.comentarioModel
         .find(filtro)
         .sort({ createdAt: -1 })
-        .skip(offset)
-        .limit(limit)
+        .skip(offsetSeguro)
+        .limit(limitSeguro)
         .populate('autor', 'nombre apellido nombreUsuario imagenPerfilUrl')
         .exec(),
       this.comentarioModel.countDocuments(filtro).exec(),
@@ -47,7 +50,7 @@ export class ComentariosService {
     return {
       comentarios,
       total,
-      hayMas: offset + comentarios.length < total,
+      hayMas: offsetSeguro + comentarios.length < total,
     };
   }
 

@@ -3,12 +3,14 @@
     <h3>Aviso</h3>
     <p>{{ mensaje }}</p>
     <div class="botones-container">
-      <button class="btn-cancelar" (click)="responder(false)">
-        Cancelar
-      </button>
-      
+      @if (!soloAceptar) {
+        <button class="btn-cancelar" (click)="responder(false)">
+          {{ textoCancelar }}
+        </button>
+      }
+
       <button class="btn-confirmar" (click)="responder(true)">
-        Confirmar
+        {{ soloAceptar ? 'Aceptar' : textoConfirmar }}
       </button>
     </div>
   </div>

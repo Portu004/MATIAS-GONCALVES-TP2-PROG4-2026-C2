@@ -160,3 +160,11 @@
   >
   </app-confirm-modal>
 }
+
+@if (mensajeError) {
+  <app-confirm-modal
+    [mensaje]="mensajeError"
+    [soloAceptar]="true"
+    (respuesta)="mensajeError = null">
+  </app-confirm-modal>
+}

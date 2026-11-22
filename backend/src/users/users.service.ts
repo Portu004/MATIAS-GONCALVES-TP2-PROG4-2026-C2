@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema.js';
+import { isValidObjectId } from 'mongoose';
 
 @Injectable()
 export class UsersService {
@@ -19,4 +20,12 @@ export class UsersService {
       $or: [{ correo: identificador }, { nombreUsuario: identificador }]
     }).exec();
   }
+
+  async findById(id: string) {
+  if (!isValidObjectId(id)) {
+    return null;
+  }
+  return this.userModel.findById(id).exec();
+}
+
 }

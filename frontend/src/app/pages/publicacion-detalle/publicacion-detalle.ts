@@ -33,6 +33,9 @@ export class PublicacionDetalleComponent implements OnInit {
   enviandoComentario = false;
   errorComentario = '';
 
+
+  mensajeError: string | null = null;
+
   
   comentarioEditandoId: string | null = null;
   textoEdicion = '';
@@ -157,7 +160,7 @@ export class PublicacionDetalleComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error('Error al editar comentario', err);
+        this.mensajeError = err.error?.message || 'No se pudo editar el comentario.';
         this.guardandoEdicion = false;
         this.cdr.detectChanges();
       },
@@ -172,11 +175,25 @@ export class PublicacionDetalleComponent implements OnInit {
     if (yaDioLike) {
       this.publicacion.meGustas = this.publicacion.meGustas.filter((id: string) => id !== userId);
       this.publicacion.cantidadLikes = Math.max(0, (this.publicacion.cantidadLikes || 0) - 1);
-      this.publicacionesService.quitarLike(this.publicacion._id, userId).subscribe();
+      this.publicacionesService.quitarLike(this.publicacion._id).subscribe({
+        error: () => {
+          this.publicacion.meGustas = [...this.publicacion.meGustas, userId];
+          this.publicacion.cantidadLikes += 1;
+          this.cdr.detectChanges();
+        },
+      });
     } else {
       this.publicacion.meGustas = [...this.publicacion.meGustas, userId];
       this.publicacion.cantidadLikes = (this.publicacion.cantidadLikes || 0) + 1;
-      this.publicacionesService.darLike(this.publicacion._id, userId).subscribe();
+      this.publicacionesService.darLike(this.publicacion._id).subscribe({
+        error: () => {
+          this.publicacion.meGustas = this.publicacion.meGustas.filter(
+            (id: string) => id !== userId,
+          );
+          this.publicacion.cantidadLikes -= 1;
+          this.cdr.detectChanges();
+        },
+      });
     }
     this.cdr.detectChanges();
   }
@@ -184,12 +201,13 @@ export class PublicacionDetalleComponent implements OnInit {
   onConfirmarEliminar(confirmado: boolean): void {
     this.mostrarModalEliminar = false;
     if (confirmado && this.publicacion && this.usuarioActual) {
-      this.publicacionesService
-        .eliminarPublicacion(this.publicacion._id, this.usuarioActual._id)
-        .subscribe({
-          next: () => this.router.navigate(['/publicaciones']),
-          error: (err) => console.error('Error al eliminar publicación', err),
-        });
+      this.publicacionesService.eliminarPublicacion(this.publicacion._id).subscribe({
+        next: () => this.router.navigate(['/publicaciones']),
+        error: () => {
+          this.mensajeError = 'No se pudo eliminar la publicación.';
+          this.cdr.detectChanges();
+        },
+      });
     }
   }
 }
