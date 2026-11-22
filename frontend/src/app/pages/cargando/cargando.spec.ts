@@ -44,7 +44,7 @@ describe('CargandoComponent', () => {
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
-    vi.advanceTimersByTime(1200);
+    vi.runAllTimers();
 
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
     expect(authServiceMock.autorizar).not.toHaveBeenCalled();
@@ -56,7 +56,7 @@ describe('CargandoComponent', () => {
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
-    vi.advanceTimersByTime(1200);
+    vi.runAllTimers();
 
     expect(authServiceMock.autorizar).toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/publicaciones']);
@@ -68,7 +68,7 @@ describe('CargandoComponent', () => {
 
     fixture = TestBed.createComponent(CargandoComponent);
     fixture.detectChanges();
-    vi.advanceTimersByTime(1200);
+    vi.runAllTimers();
 
     expect(authServiceMock.cerrarSesion).toHaveBeenCalled();
   });
