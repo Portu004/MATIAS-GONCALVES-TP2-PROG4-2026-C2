@@ -2,18 +2,24 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { PublicacionesController } from './publicaciones.controller.js';
 import { PublicacionesService } from './publicaciones.service.js';
+import { ComentariosController } from './comentarios.controller.js';
+import { ComentariosService } from './comentarios.service.js';
 import { Publicacion, PublicacionSchema } from './schemas/publicacion.schema.js';
-import { CloudinaryService } from '../cloudinary/cloudinary.service.js'; 
+import { Comentario, ComentarioSchema } from './schemas/comentario.schema.js';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 import { User, UserSchema } from '../users/schemas/user.schema.js';
+import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
   imports: [
+    AuthModule,
     MongooseModule.forFeature([
       { name: Publicacion.name, schema: PublicacionSchema },
-      { name: User.name, schema: UserSchema } 
-    ])
+      { name: Comentario.name, schema: ComentarioSchema },
+      { name: User.name, schema: UserSchema },
+    ]),
   ],
-  controllers: [PublicacionesController],
-  providers: [PublicacionesService, CloudinaryService]
+  controllers: [PublicacionesController, ComentariosController],
+  providers: [PublicacionesService, ComentariosService, CloudinaryService],
 })
 export class PublicacionesModule {}

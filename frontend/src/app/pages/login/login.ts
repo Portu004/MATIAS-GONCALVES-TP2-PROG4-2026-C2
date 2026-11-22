@@ -34,15 +34,18 @@ onSubmit() {
     const credenciales = this.loginForm.value;
 
     this.authService.login(credenciales).subscribe({
-      next: (usuarioAtenticado) => {
-        // si el backend responde, lo mandamos derecho al muro de Orbit
-        console.log('Login exitoso', usuarioAtenticado);
-        localStorage.setItem('usuario_logueado', JSON.stringify(usuarioAtenticado));
+      next: () => {
         this.router.navigate(['/publicaciones']);
       },
       error: (error) => {
         console.error('Error al iniciar sesión:', error);
-        this.mensajeModal = 'Usuario o contraseña incorrectos.';
+        if (error.status === 429) {
+          this.mensajeModal =
+            error.error?.message ||
+            'Demasiados intentos. Por favor, esperá un minuto antes de volver a intentar.';
+        } else {
+          this.mensajeModal = 'Usuario o contraseña incorrectos.';
+        }
         this.mostrarModal = true;
         this.cdr.detectChanges();
       }

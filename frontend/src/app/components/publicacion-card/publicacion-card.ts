@@ -1,9 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { DatePipe} from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-publicacion-card',
-  imports: [DatePipe],
+  imports: [DatePipe,RouterLink],
   templateUrl: './publicacion-card.html',
   styleUrls: ['./publicacion-card.scss']
 })

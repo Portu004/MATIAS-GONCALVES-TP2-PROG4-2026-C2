@@ -1,0 +1,170 @@
+<div class="detail-container">
+  <a routerLink="/publicaciones" class="back-link">
+    <span class="material-symbols-outlined">arrow_back</span>
+    <span>Volver a Inicio</span>
+  </a>
+
+  @if (cargando) {
+    <p class="status-text">Cargando publicación...</p>
+  } @else if (errorCarga) {
+    <p class="status-text error">{{ errorCarga }}</p>
+  } @else if (publicacion) {
+    <article class="post-card">
+      <div class="post-header">
+        <img
+          [src]="publicacion.autor?.imagenPerfilUrl || '/android-chrome-192x192.png'"
+          alt="Foto de perfil"
+          class="user-avatar"
+        />
+        <div class="user-info">
+          <strong>{{ publicacion.autor?.nombre }} {{ publicacion.autor?.apellido }}</strong>
+          <span>&#64;{{ publicacion.autor?.nombreUsuario }} · {{ publicacion.createdAt | date:'short' }}</span>
+        </div>
+
+        @if (publicacion.autor?._id === usuarioActual?._id) {
+          <button class="delete-btn" (click)="mostrarModalEliminar = true">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        }
+      </div>
+
+      <div class="post-content">
+        <h3 class="post-title">{{ publicacion.titulo }}</h3>
+        <p>{{ publicacion.descripcion }}</p>
+        @if (publicacion.imagenUrl) {
+          <img [src]="publicacion.imagenUrl" alt="Imagen de publicación" class="post-image" />
+        }
+      </div>
+
+      <div class="post-footer">
+        <button
+          class="interaction-btn heart-btn"
+          [class.liked]="publicacion.meGustas.includes(usuarioActual?._id)"
+          (click)="toggleLike()"
+        >
+          <span
+            class="material-symbols-outlined"
+            [class.filled]="publicacion.meGustas.includes(usuarioActual?._id)"
+          >
+            favorite
+          </span>
+          <span>{{ publicacion.cantidadLikes || publicacion.meGustas.length }}</span>
+        </button>
+
+        <div class="interaction-btn">
+          <span class="material-symbols-outlined">chat_bubble</span>
+          <span>{{ totalComentarios }}</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sección de comentarios -->
+    <section class="comments-card">
+      <h4>Comentarios ({{ totalComentarios }})</h4>
+
+      <div class="new-comment-box">
+        <textarea
+          [(ngModel)]="nuevoComentario"
+          maxlength="500"
+          placeholder="Escribí un comentario..."
+        ></textarea>
+        <div class="new-comment-actions">
+          <span class="char-count">{{ nuevoComentario.length }}/500</span>
+          <button
+            class="btn-primary"
+            (click)="enviarComentario()"
+            [disabled]="!nuevoComentario.trim() || enviandoComentario"
+          >
+            {{ enviandoComentario ? 'Enviando...' : 'Comentar' }}
+          </button>
+        </div>
+        @if (errorComentario) {
+          <p class="error-msg">{{ errorComentario }}</p>
+        }
+      </div>
+
+      <div class="comments-list">
+        @for (comentario of comentarios; track comentario._id) {
+          <div class="comment-item">
+            <img
+              [src]="comentario.autor?.imagenPerfilUrl || '/android-chrome-192x192.png'"
+              alt="Avatar"
+              class="comment-avatar"
+            />
+            <div class="comment-body">
+              <div class="comment-header">
+                <div class="comment-meta">
+                  <strong>{{ comentario.autor?.nombre }} {{ comentario.autor?.apellido }}</strong>
+                  <span>
+                    &#64;{{ comentario.autor?.nombreUsuario }} ·
+                    {{ comentario.createdAt | date:'short' }}
+                  </span>
+                  @if (comentario.modificado) {
+                    <span class="edited-badge">(editado)</span>
+                  }
+                </div>
+
+                @if (
+                  comentario.autor?._id === usuarioActual?._id &&
+                  comentarioEditandoId !== comentario._id
+                ) {
+                  <button class="edit-btn" (click)="iniciarEdicion(comentario)" title="Editar">
+                    <span class="material-symbols-outlined">edit</span>
+                  </button>
+                }
+              </div>
+
+              @if (comentarioEditandoId === comentario._id) {
+                <div class="edit-box">
+                  <textarea [(ngModel)]="textoEdicion" maxlength="500"></textarea>
+                  <div class="edit-actions">
+                    <button class="btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+                    <button
+                      class="btn-primary"
+                      (click)="guardarEdicion(comentario)"
+                      [disabled]="!textoEdicion.trim() || guardandoEdicion"
+                    >
+                      {{ guardandoEdicion ? 'Guardando...' : 'Guardar' }}
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <p class="comment-text">{{ comentario.mensaje }}</p>
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-text">Todavía no hay comentarios. ¡Sé el primero en comentar!</p>
+        }
+      </div>
+
+      @if (hayMasComentarios) {
+        <div class="load-more-wrapper">
+          <button
+            class="load-more-btn"
+            (click)="cargarComentarios(true)"
+            [disabled]="cargandoComentarios"
+          >
+            {{ cargandoComentarios ? 'Cargando...' : 'Cargar más comentarios' }}
+          </button>
+        </div>
+      }
+    </section>
+  }
+</div>
+
+@if (mostrarModalEliminar) {
+  <app-confirm-modal
+    mensaje="¿Seguro que querés eliminar esta publicación?"
+    (respuesta)="onConfirmarEliminar($event)"
+  >
+  </app-confirm-modal>
+}
+
+@if (mensajeError) {
+  <app-confirm-modal
+    [mensaje]="mensajeError"
+    [soloAceptar]="true"
+    (respuesta)="mensajeError = null">
+  </app-confirm-modal>
+}

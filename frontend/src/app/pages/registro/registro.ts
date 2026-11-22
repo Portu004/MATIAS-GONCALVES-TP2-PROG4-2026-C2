@@ -119,9 +119,10 @@ onSubmit() {
 
   manejarRespuestaModal(confirmado: boolean) {
     this.mostrarModal = false;
-    // solo redirigo al login si el registro fue exitoso por backend
     if (this.registroExitoso) {
-      this.router.navigate(['/login']);
+      const destino = this.authService.estaAutenticado() ? '/publicaciones' : '/login';
+      this.router.navigate([destino]);
     }
+  
   }
 }

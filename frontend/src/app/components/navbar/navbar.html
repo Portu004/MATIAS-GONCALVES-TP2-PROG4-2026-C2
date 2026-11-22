@@ -16,12 +16,23 @@
         <span class="menu-text">Perfil</span>
       </a>
     </li>
-    
-    
+
+    @if (tiempoRestante()) {
+      <li title="Tiempo restante de sesión">
+        <div class="session-timer">
+          <div class="timer-stack">
+            <span class="material-symbols-outlined">timer</span>
+            <small>{{ tiempoRestante() }}</small>
+          </div>
+          <span class="menu-text">Sesión</span>
+        </div>
+      </li>
+    }
+
     <li class="spacer"></li>
-    
+
     <li>
-      <a routerLink="/login" class="btn-salir">
+      <a (click)="salir()" class="btn-salir" style="cursor: pointer;">
         <span class="material-symbols-outlined">logout</span>
         <span class="menu-text">Salir</span>
       </a>
