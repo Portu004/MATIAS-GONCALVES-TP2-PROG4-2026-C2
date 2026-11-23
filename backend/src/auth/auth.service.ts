@@ -142,8 +142,14 @@ export class AuthService {
     }
 
     const user = await this.usersService.findById(payload.sub);
-    if (!user || user.activo === false) {
-      throw new ForbiddenException('Tu cuenta ha sido deshabilitada.');
+    if (!user) {
+      throw new UnauthorizedException('Usuario no encontrado');
+    }
+
+    if (user.activo === false) {
+      throw new ForbiddenException(
+        'Tu cuenta ha sido deshabilitada. Contactá a un administrador.',
+      );
     }
 
     const nuevoPayload = {

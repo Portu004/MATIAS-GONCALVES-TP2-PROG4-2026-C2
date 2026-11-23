@@ -184,10 +184,14 @@ export class DashboardUsuariosComponent implements OnInit {
         this.creando.set(false);
       },
       error: (err) => {
-        const msg = err?.error?.message;
-        this.mensajeError.set(
-          Array.isArray(msg) ? msg.join(' · ') : msg || 'No se pudo crear el usuario',
-        );
+        if (err?.status === 413) {
+          this.mensajeError.set('La imagen supera el máximo de 5 MB.');
+        } else {
+          const msg = err?.error?.message;
+          this.mensajeError.set(
+            Array.isArray(msg) ? msg.join(' · ') : msg || 'No se pudo crear el usuario',
+          );
+        }
         this.creando.set(false);
       },
     });

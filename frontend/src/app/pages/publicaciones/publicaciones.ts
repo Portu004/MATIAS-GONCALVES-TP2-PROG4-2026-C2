@@ -123,7 +123,9 @@ export class Publicaciones implements OnInit {
       },
       error: (err) => {
         this.mensajeError =
-          err.error?.message || 'No se pudo crear la publicación. Revisá los datos o la imagen.';
+          err?.status === 413
+          ? 'La imagen supera el máximo de 5 MB.'
+          : err.error?.message || 'No se pudo crear la publicación. Revisá los datos o la imagen.';
         this.cdr.detectChanges();
       },
     });

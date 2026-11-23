@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
 
@@ -14,7 +14,14 @@ export class CargandoComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly DURACION_MINIMA_MS = 1500;
 
+  errorConexion = signal(false);
+
   ngOnInit(): void {
+    this.verificarSesion();
+  }
+
+  verificarSesion(): void {
+    this.errorConexion.set(false);
     const inicio = Date.now();
     const volverA = this.route.snapshot.queryParamMap.get('volverA');
     const destino =
@@ -37,8 +44,19 @@ export class CargandoComponent implements OnInit {
       next: () => {
         ejecutarConDelay(() => this.router.navigateByUrl(destino));
       },
-      error: () => {
-        ejecutarConDelay(() => this.authService.cerrarSesion());
+      error: (err) => {
+        if (err?.status === 401) {
+          ejecutarConDelay(() => this.authService.cerrarSesion());
+        } else if (err?.status === 403) {
+          ejecutarConDelay(() => {
+            this.authService.cerrarSesion();
+            this.router.navigate(['/login'], {
+              queryParams: { motivo: 'deshabilitada' },
+            });
+          });
+        } else {
+          this.errorConexion.set(true);
+        }
       },
     });
   }

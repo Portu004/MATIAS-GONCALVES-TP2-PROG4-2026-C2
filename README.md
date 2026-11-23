@@ -3,6 +3,8 @@
 **Deploy Frontend:** https://matias-goncalves-tp-2-prog-4-2026-c.vercel.app/  
 **Deploy Backend:** https://matias-goncalves-tp2-prog4-2026-c2.onrender.com  
 
+## 🧰 Tecnologías
+Angular · NestJS · MongoDB Atlas (Mongoose) · JWT · bcrypt · Cloudinary · Chart.js · Vitest · Vercel · Render · PWA (Angular Service Worker)
 ---
 
 ## 🚀 Sprint 1: Completado
@@ -77,7 +79,7 @@ En este sprint se completó la plataforma incorporando un panel exclusivo para a
 
 ### 💻 Frontend
 - **Dashboard de Usuarios (Solo Admin):** Nueva vista protegida para listar todas las cuentas, crear nuevos usuarios (con selección de rol `usuario` o `administrador` y foto de perfil opcional) y deshabilitar/rehabilitar cuentas actualizando la tabla en tiempo real sin recargar la página (impidiendo la auto-deshabilitación). Incluye formulario reactivo con validaciones estrictas y mensajes de error en línea para cada campo.
-- **Dashboard de Estadísticas (Solo Admin):** Panel de métricas conectado a los endpoints de estadísticas con filtrado dinámico por rango de fechas (`desde` y `hasta`).
+- **Dashboard de Estadísticas (Solo Admin):** Panel de métricas con gráficos de **barras, línea y torta** (Chart.js) conectado a los endpoints de estadísticas con filtrado dinámico por rango de fechas (`desde` y `hasta`).
 - **Progressive Web App (PWA):** Configuración de `manifest.webmanifest`, íconos y Service Worker, permitiendo instalar la aplicación y habilitar caché de recursos.
 - **Pipes Personalizados:**
   - `tiempoRelativo`: muestra fechas amigables en el feed.
@@ -95,3 +97,28 @@ En este sprint se completó la plataforma incorporando un panel exclusivo para a
 - **Bloqueo de Cuentas Deshabilitadas:** Verificación en `POST /auth/login` y `POST /auth/refrescar` que rechaza el acceso con `403 Forbidden` (*"Tu cuenta ha sido deshabilitada."*) si el usuario está inactivo.
 - **Módulo de Estadísticas (`/estadisticas`):** Tres endpoints resueltos mediante *Aggregation Pipelines* de MongoDB (`publicaciones-por-usuario`, `comentarios-por-tiempo` y `comentarios-por-publicacion`) con filtrado opcional por rango de fechas (`?desde=YYYY-MM-DD&hasta=YYYY-MM-DD`) y validación estricta (`400 Bad Request` ante fechas inválidas o rangos invertidos).
 - **Integridad y Testing:** Bloqueo de lectura, creación y edición de comentarios sobre publicaciones dadas de baja (`404 Not Found`), validación completa de casos borde en Postman y suite de pruebas unitarias con Vitest (**77/77 tests en verde**).
+
+---
+
+## 🏛️ Decisiones de Arquitectura
+
+### Almacenamiento del JWT (`localStorage` vs. Cookies)
+Se eligió almacenar el JWT en **`localStorage`** y enviarlo en cada petición mediante el encabezado `Authorization: Bearer <token>` a través de un interceptor HTTP funcional en Angular.
+
+- **Motivo principal (Arquitectura Cross-Origin):** El frontend está desplegado en **Vercel** y el backend en **Render** (dominios diferentes). Utilizar cookies `HttpOnly` entre orígenes distintos requiere configuración `SameSite=None; Secure` y suele verse bloqueado por las políticas de privacidad *third-party* de navegadores modernos (como Safari o Chrome en modo estricto).
+- **Mitigación de seguridad:** Para reducir la ventana de exposición ante un eventual ataque XSS, los tokens tienen una vigencia corta (**15 minutos**), Angular sanitiza el DOM de forma nativa y cualquier respuesta `401 Unauthorized` limpia automáticamente el token y redirige a `/login`.
+
+### Ciclo de vida y renovación del Token
+1. **Emisión:** Al iniciar sesión (`POST /auth/login`), el backend firma un JWT con payload (`sub`, `correo`, `nombreUsuario`, `perfil`) y un tiempo de expiración (`exp`) de **15 minutos**.
+2. **Validación al iniciar la app:** La vista `/cargando` lee el token guardado y consulta `POST /auth/autorizar`. Si es válido y el usuario sigue activo, restaura la sesión y navega a `/publicaciones`; si expiró o es inválido, limpia el almacenamiento y redirige a `/login`.
+3. **Control en tiempo real y extensión:** Un temporizador en la barra lateral calcula el tiempo restante leyendo el claim `exp` real del JWT. Al cumplirse **10 minutos** (5 minutos antes del vencimiento), se despliega un modal que permite al usuario extender su sesión llamando a `POST /auth/refrescar`.
+4. **Renovación:** El backend valida que el token siga vigente y que la cuenta no haya sido deshabilitada (`403 Forbidden` en caso contrario), emite un nuevo JWT con 15 minutos adicionales y el frontend reemplaza el token en `localStorage` reiniciando el contador sin interrumpir la navegación.
+
+### Convención de códigos de estado HTTP
+- `200 OK`: Consultas, actualizaciones, eliminaciones lógicas, login, autorización y refresco de token.
+- `201 Created`: Creación de recursos (registro/alta de usuarios, publicaciones y comentarios).
+- `400 Bad Request`: Errores de validación de DTOs, parámetros de fecha inválidos o reglas de negocio (como auto-deshabilitación).
+- `401 Unauthorized`: Token ausente, inválido o expirado; credenciales incorrectas.
+- `403 Forbidden`: Usuario autenticado sin rol `administrador` o cuenta deshabilitada.
+- `404 Not Found`: Recurso inexistente o dado de baja lógica.
+- `409 Conflict`: Correo electrónico o nombre de usuario duplicados.

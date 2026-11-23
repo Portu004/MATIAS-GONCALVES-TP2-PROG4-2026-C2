@@ -18,6 +18,7 @@ export class PublicacionDetalleComponent implements OnInit {
   publicacionId = '';
   publicacion: any = null;
   usuarioActual: any = null;
+  esAdmin = false;
   cargando = true;
   errorCarga = '';
 
@@ -56,6 +57,7 @@ export class PublicacionDetalleComponent implements OnInit {
 
   ngOnInit(): void {
     this.usuarioActual = this.authService.usuarioActual();
+    this.esAdmin = this.usuarioActual?.perfil === 'administrador';
     this.publicacionId = this.route.snapshot.paramMap.get('id') || '';
 
     if (!this.publicacionId) {

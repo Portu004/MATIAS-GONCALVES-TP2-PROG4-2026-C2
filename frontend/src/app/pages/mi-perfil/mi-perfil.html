@@ -45,7 +45,7 @@
 
       <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
         <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
-        <p>{{ post.descripcion }}</p>
+        <p>{{ post.descripcion | truncarTexto:160 }}</p>
         @if (post.imagenUrl) {
           <img [src]="post.imagenUrl" class="post-image">
         }

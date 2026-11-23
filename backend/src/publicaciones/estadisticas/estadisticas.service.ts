@@ -7,6 +7,8 @@ import { User, UserDocument } from '../../users/schemas/user.schema.js';
 
 @Injectable()
 export class EstadisticasService {
+  private readonly timeZone = 'America/Argentina/Buenos_Aires';
+
   constructor(
     @InjectModel(Publicacion.name)
     private readonly publicacionModel: Model<PublicacionDocument>,
@@ -17,10 +19,13 @@ export class EstadisticasService {
   ) {}
 
   private construirFiltroFecha(desde?: string, hasta?: string) {
+    const soloFechaRegex = /^\d{4}-\d{2}-\d{2}$/;
     const rango: Record<string, Date> = {};
 
     if (desde) {
-      const fechaDesde = new Date(desde);
+      const fechaDesde = soloFechaRegex.test(desde)
+        ? new Date(`${desde}T00:00:00.000-03:00`)
+        : new Date(desde);
       if (Number.isNaN(fechaDesde.getTime())) {
         throw new BadRequestException('Fecha "desde" inválida');
       }
@@ -28,13 +33,11 @@ export class EstadisticasService {
     }
 
     if (hasta) {
-      const fechaHasta = new Date(hasta);
+      const fechaHasta = soloFechaRegex.test(hasta)
+        ? new Date(`${hasta}T23:59:59.999-03:00`)
+        : new Date(hasta);
       if (Number.isNaN(fechaHasta.getTime())) {
         throw new BadRequestException('Fecha "hasta" inválida');
-      }
-      // Si viene solo YYYY-MM-DD, incluimos todo el día hasta las 23:59:59.999
-      if (hasta.length === 10) {
-        fechaHasta.setUTCHours(23, 59, 59, 999);
       }
       rango.$lte = fechaHasta;
     }
@@ -67,9 +70,7 @@ export class EstadisticasService {
           },
         },
       },
-      { $group: { _id: '$autorObjId', cantidad: { $sum: 1 } } },
-      {
-        $lookup: {
+      { $group: { _id: '$autorObjId', cantidad: { $sum: 1 } } }, {$lookup: {
           from: this.userModel.collection.name,
           localField: '_id',
           foreignField: '_id',
@@ -121,12 +122,14 @@ export class EstadisticasService {
       { $match: { 'pub.activo': true } },
       {
         $group: {
-          _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },
-          cantidad: { $sum: 1 },
-        },
-      },
-      { $project: { _id: 0, fecha: '$_id', cantidad: 1 } },
-      { $sort: { fecha: 1 } },
+          _id: {
+            $dateToString: {
+              format: '%Y-%m-%d',
+              date: '$createdAt',
+              timezone: this.timeZone,
+            },
+          },
+          cantidad: { $sum: 1 }, }, }, {$project: { _id: 0, fecha: '$_id', cantidad: 1 } }, {$sort: { fecha: 1 } },
     ]);
 
     const total = porFecha.reduce((acc, item) => acc + item.cantidad, 0);
@@ -156,11 +159,7 @@ export class EstadisticasService {
         $group: {
           _id: '$publicacion',
           titulo: { $first: '$pub.titulo' },
-          cantidad: { $sum: 1 },
-        },
-      },
-      { $project: { _id: 0, publicacionId: '$_id', titulo: 1, cantidad: 1 } },
-      { $sort: { cantidad: -1 } },
+          cantidad: { $sum: 1 }, }, }, {$project: { _id: 0, publicacionId: '$_id', titulo: 1, cantidad: 1 } }, {$sort: { cantidad: -1 } },
     ]);
   }
 }

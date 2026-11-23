@@ -22,8 +22,8 @@
           <span>&#64;{{ publicacion.autor?.nombreUsuario }} · {{ publicacion.createdAt | date:'short' }}</span>
         </div>
 
-        @if (publicacion.autor?._id === usuarioActual?._id) {
-          <button class="delete-btn" (click)="mostrarModalEliminar = true">
+        @if (publicacion.autor?._id === usuarioActual?._id || esAdmin) {
+          <button class="delete-btn" (click)="mostrarModalEliminar = true" title="Eliminar publicación">
             <span class="material-symbols-outlined">delete</span>
           </button>
         }
