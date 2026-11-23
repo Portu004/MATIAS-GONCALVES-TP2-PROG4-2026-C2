@@ -4,15 +4,19 @@ import { Directive, ElementRef, HostListener, Input } from '@angular/core';
   selector: 'img[appImagenFallback]',
 })
 export class ImagenFallbackDirective {
-  @Input() appImagenFallback = '/android-chrome-192x192.png';
+  private readonly defaultFallback = '/android-chrome-192x192.png';
+  private fallbackAplicado = false;
+
+  @Input() appImagenFallback = '';
 
   constructor(private el: ElementRef<HTMLImageElement>) {}
 
   @HostListener('error')
   onError(): void {
-    const img = this.el.nativeElement;
-    if (img.src !== this.appImagenFallback) {
-      img.src = this.appImagenFallback;
-    }
+    if (this.fallbackAplicado) return;
+    this.fallbackAplicado = true;
+
+    const fallback = this.appImagenFallback?.trim() || this.defaultFallback;
+    this.el.nativeElement.src = fallback;
   }
 }

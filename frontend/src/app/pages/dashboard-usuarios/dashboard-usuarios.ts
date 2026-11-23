@@ -14,6 +14,9 @@ import { RolUsuarioPipe } from '../../pipes/rol-usuario.pipe';
 import { ImagenFallbackDirective } from '../../directives/imagen-fallback.directive';
 import { AutoFocusDirective } from '../../directives/auto-focus.directive';
 
+const SOLO_LETRAS_REGEX = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\s]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 function passwordsMatchValidator(group: AbstractControl): ValidationErrors | null {
   const pass = group.get('contrasena')?.value;
   const repeat = group.get('repetirContrasena')?.value;
@@ -50,9 +53,23 @@ export class DashboardUsuariosComponent implements OnInit {
 
   form: FormGroup = this.fb.group(
     {
-      nombre: ['', [Validators.required, Validators.minLength(2)]],
-      apellido: ['', [Validators.required, Validators.minLength(2)]],
-      correo: ['', [Validators.required, Validators.email]],
+      nombre: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.pattern(SOLO_LETRAS_REGEX),
+        ],
+      ],
+      apellido: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.pattern(SOLO_LETRAS_REGEX),
+        ],
+      ],
+      correo: ['', [Validators.required, Validators.pattern(EMAIL_REGEX)]],
       nombreUsuario: ['', [Validators.required, Validators.minLength(3)]],
       contrasena: [
         '',
@@ -64,7 +81,14 @@ export class DashboardUsuariosComponent implements OnInit {
       ],
       repetirContrasena: ['', [Validators.required]],
       fechaNacimiento: ['', [Validators.required]],
-      descripcionBreve: ['', [Validators.required, Validators.maxLength(200)]],
+      descripcionBreve: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(200),
+        ],
+      ],
       perfil: ['usuario', [Validators.required]],
     },
     { validators: passwordsMatchValidator },
@@ -73,6 +97,43 @@ export class DashboardUsuariosComponent implements OnInit {
   ngOnInit(): void {
     this.usuarioActualId = this.authService.usuarioActual()?._id || '';
     this.cargarUsuarios();
+  }
+
+  toggleFormulario(): void {
+    const nuevoEstado = !this.mostrarFormulario();
+    this.mostrarFormulario.set(nuevoEstado);
+    if (!nuevoEstado) {
+      this.resetearFormulario();
+    }
+  }
+
+  private resetearFormulario(): void {
+    this.form.reset({
+      nombre: '',
+      apellido: '',
+      correo: '',
+      nombreUsuario: '',
+      contrasena: '',
+      repetirContrasena: '',
+      fechaNacimiento: '',
+      descripcionBreve: '',
+      perfil: 'usuario',
+    });
+    this.archivoSeleccionado = null;
+  }
+
+  campoInvalido(campo: string): boolean {
+    const control = this.form.get(campo);
+    return !!(control && control.invalid && (control.touched || control.dirty));
+  }
+
+  contrasenasNoCoinciden(): boolean {
+    const repeat = this.form.get('repetirContrasena');
+    return !!(
+      this.form.hasError('passwordsMismatch') &&
+      repeat &&
+      (repeat.touched || repeat.dirty)
+    );
   }
 
   cargarUsuarios(): void {
@@ -117,15 +178,16 @@ export class DashboardUsuariosComponent implements OnInit {
     this.usuariosService.crearUsuario(formData).subscribe({
       next: (nuevoUsuario) => {
         this.usuarios.update((lista) => [nuevoUsuario, ...lista]);
-        this.form.reset({ perfil: 'usuario' });
-        this.archivoSeleccionado = null;
+        this.resetearFormulario();
         this.mostrarFormulario.set(false);
         this.mensajeExito.set(`Usuario @${nuevoUsuario.nombreUsuario} creado correctamente.`);
         this.creando.set(false);
       },
       error: (err) => {
         const msg = err?.error?.message;
-        this.mensajeError.set(Array.isArray(msg) ? msg.join(' · ') : msg || 'No se pudo crear el usuario');
+        this.mensajeError.set(
+          Array.isArray(msg) ? msg.join(' · ') : msg || 'No se pudo crear el usuario',
+        );
         this.creando.set(false);
       },
     });

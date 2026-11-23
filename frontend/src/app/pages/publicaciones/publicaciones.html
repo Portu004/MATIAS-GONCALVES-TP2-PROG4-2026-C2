@@ -22,17 +22,32 @@
       <input
         type="text"
         [(ngModel)]="nuevoTitulo"
+        (ngModelChange)="errorTitulo = ''"
         placeholder="Título de la publicación"
-        class="form-control mb-2"
+        class="form-control mb-1"
+        [class.input-error]="errorTitulo"
       />
-      <textarea [(ngModel)]="nuevaPublicacionTexto" placeholder="¿Qué está pasando en tu órbita?"></textarea>
+      @if (errorTitulo) {
+        <small class="error-text">{{ errorTitulo }}</small>
+      }
+
+      <textarea
+        [(ngModel)]="nuevaPublicacionTexto"
+        (ngModelChange)="errorDescripcion = ''"
+        placeholder="¿Qué está pasando en tu órbita?"
+        [class.input-error]="errorDescripcion"
+      ></textarea>
+      @if (errorDescripcion) {
+        <small class="error-text">{{ errorDescripcion }}</small>
+      }
+
       <div class="post-actions">
         <div class="media-buttons">
           <input type="file" #fileInput (change)="alSeleccionarArchivo($event)" style="display: none;" accept="image/*">
           <button class="icon-btn" title="Subir imagen" (click)="fileInput.click()">
             <span class="material-symbols-outlined">image</span>
           </button>
-          
+
           @if (archivoSeleccionado) {
             <span class="file-name">
               {{ archivoSeleccionado.name }}

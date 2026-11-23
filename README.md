@@ -72,4 +72,26 @@ En este sprint se incorporó autenticación segura basada en JSON Web Tokens (JW
 
 ---
 
-- **Sprint 4:** [Pendiente]
+## 🚀 Sprint 4: Completado — Panel de Administración, Estadísticas, PWA y Calidad
+En este sprint se completó la plataforma incorporando un panel exclusivo para administradores (gestión de usuarios y métricas con filtros de fecha), conversión a Progressive Web App (PWA), pipes y directivas personalizadas en Angular, y una cobertura integral de pruebas unitarias y de integración.
+
+### 💻 Frontend
+- **Dashboard de Usuarios (Solo Admin):** Nueva vista protegida para listar todas las cuentas, crear nuevos usuarios (con selección de rol `usuario` o `administrador` y foto de perfil opcional) y deshabilitar/rehabilitar cuentas actualizando la tabla en tiempo real sin recargar la página (impidiendo la auto-deshabilitación). Incluye formulario reactivo con validaciones estrictas y mensajes de error en línea para cada campo.
+- **Dashboard de Estadísticas (Solo Admin):** Panel de métricas conectado a los endpoints de estadísticas con filtrado dinámico por rango de fechas (`desde` y `hasta`).
+- **Progressive Web App (PWA):** Configuración de `manifest.webmanifest`, íconos y Service Worker, permitiendo instalar la aplicación y habilitar caché de recursos.
+- **Pipes Personalizados:**
+  - `tiempoRelativo`: muestra fechas amigables en el feed.
+  - `truncarTexto`: recorta descripciones largas (más de 160 caracteres) con `…` en el feed, manteniendo el contenido completo en la vista de detalle.
+  - `rolUsuario`: formatea la visualización del rol de cada cuenta en el panel administrativo.
+- **Directivas Personalizadas:**
+  - `appImagenFallback`: detecta errores de carga en avatares e imágenes de publicaciones y aplica automáticamente una imagen de respaldo (`/android-chrome-192x192.png`).
+  - `appResaltarCard`: resalta visualmente las tarjetas de publicaciones.
+  - `appAutoFocus`: enfoca automáticamente el primer campo al abrir formularios.
+- **Mejoras de UI/UX y Testing:** Validaciones visibles en el alta de publicaciones (título y descripción obligatorios), manejo de saltos de línea para cadenas largas en tarjetas/detalle y suite de pruebas unitarias con Vitest (**41/41 tests en verde**).
+
+### ⚙️ Backend
+- **Control de Roles (`AdminGuard`):** Guard dedicado que restringe los endpoints de administración y estadísticas exclusivamente a usuarios con perfil `administrador`.
+- **Gestión Administrativa de Usuarios:** Endpoints para listar usuarios, crear cuentas desde el panel (validando correos y nombres de usuario duplicados con `409 Conflict`), deshabilitar (bloqueando la auto-deshabilitación con `400 Bad Request`) y rehabilitar cuentas.
+- **Bloqueo de Cuentas Deshabilitadas:** Verificación en `POST /auth/login` y `POST /auth/refrescar` que rechaza el acceso con `403 Forbidden` (*"Tu cuenta ha sido deshabilitada."*) si el usuario está inactivo.
+- **Módulo de Estadísticas (`/estadisticas`):** Tres endpoints resueltos mediante *Aggregation Pipelines* de MongoDB (`publicaciones-por-usuario`, `comentarios-por-tiempo` y `comentarios-por-publicacion`) con filtrado opcional por rango de fechas (`?desde=YYYY-MM-DD&hasta=YYYY-MM-DD`) y validación estricta (`400 Bad Request` ante fechas inválidas o rangos invertidos).
+- **Integridad y Testing:** Bloqueo de lectura, creación y edición de comentarios sobre publicaciones dadas de baja (`404 Not Found`), validación completa de casos borde en Postman y suite de pruebas unitarias con Vitest (**77/77 tests en verde**).

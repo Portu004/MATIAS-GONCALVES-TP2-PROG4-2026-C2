@@ -180,3 +180,19 @@
     }
   }
 }
+
+.input-error {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+  }
+}
+
+.error-text {
+  display: block;
+  color: #dc2626;
+  font-size: 0.82rem;
+  margin-bottom: 0.6rem;
+}
