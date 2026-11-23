@@ -139,6 +139,12 @@ describe('ComentariosService', () => {
   });
 
   describe('modificar', () => {
+    beforeEach(() => {
+      mockPublicacionModel.exists.mockReturnValue({
+        exec: vi.fn().mockResolvedValue({ _id: publicacionId }),
+      });
+    });
+
     it('debería actualizar el mensaje y marcar modificado: true si es el autor', async () => {
       const populateActualizado = vi.fn().mockResolvedValue({
         _id: comentarioId,
@@ -147,6 +153,7 @@ describe('ComentariosService', () => {
       });
       const comentarioDoc = {
         _id: comentarioId,
+        publicacion: publicacionId,
         autor: new Types.ObjectId(usuarioId),
         mensaje: 'Original',
         modificado: false,
@@ -170,6 +177,7 @@ describe('ComentariosService', () => {
     it('debería lanzar ForbiddenException (403) si otro usuario intenta editar el comentario', async () => {
       const comentarioDoc = {
         _id: comentarioId,
+        publicacion: publicacionId,
         autor: new Types.ObjectId(usuarioId),
         mensaje: 'Original',
       };

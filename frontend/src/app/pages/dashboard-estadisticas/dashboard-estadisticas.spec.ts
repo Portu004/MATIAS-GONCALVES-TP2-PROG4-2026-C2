@@ -1,18 +1,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DashboardEstadisticas } from './dashboard-estadisticas';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { DashboardEstadisticasComponent } from './dashboard-estadisticas';
 
-describe('DashboardEstadisticas', () => {
-  let component: DashboardEstadisticas;
-  let fixture: ComponentFixture<DashboardEstadisticas>;
+describe('DashboardEstadisticasComponent', () => {
+  let component: DashboardEstadisticasComponent;
+  let fixture: ComponentFixture<DashboardEstadisticasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardEstadisticas],
+      imports: [DashboardEstadisticasComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DashboardEstadisticas);
+    fixture = TestBed.createComponent(DashboardEstadisticasComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

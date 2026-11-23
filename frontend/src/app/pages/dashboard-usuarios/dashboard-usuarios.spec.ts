@@ -1,18 +1,37 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DashboardUsuarios } from './dashboard-usuarios';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { DashboardUsuariosComponent } from './dashboard-usuarios';
 
-describe('DashboardUsuarios', () => {
-  let component: DashboardUsuarios;
-  let fixture: ComponentFixture<DashboardUsuarios>;
+describe('DashboardUsuariosComponent', () => {
+  let component: DashboardUsuariosComponent;
+  let fixture: ComponentFixture<DashboardUsuariosComponent>;
 
   beforeEach(async () => {
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: {
+        getItem: () => null,
+        setItem: () => {},
+        removeItem: () => {},
+        clear: () => {},
+      },
+      writable: true,
+      configurable: true,
+    });
+
     await TestBed.configureTestingModule({
-      imports: [DashboardUsuarios],
+      imports: [DashboardUsuariosComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DashboardUsuarios);
+    fixture = TestBed.createComponent(DashboardUsuariosComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
