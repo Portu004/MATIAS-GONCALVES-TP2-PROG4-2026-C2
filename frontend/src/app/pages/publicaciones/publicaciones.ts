@@ -27,6 +27,8 @@ export class Publicaciones implements OnInit {
   publicacionAEliminar: string | null = null;
   mensajeError: string | null = null;
 
+  esAdmin = false;
+
   constructor(
     private publicacionesService: PublicacionesService,
     private authService: AuthService,
@@ -39,6 +41,7 @@ export class Publicaciones implements OnInit {
 
   ngOnInit(): void {
     this.usuarioActual = this.authService.usuarioActual();
+    this.esAdmin = this.usuarioActual?.perfil === 'administrador';
     this.cargarPublicaciones();
   }
 

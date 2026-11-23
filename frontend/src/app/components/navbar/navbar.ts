@@ -19,6 +19,10 @@ export class NavbarComponent {
     return `${min}:${seg}`;
   });
 
+  readonly esAdmin = computed(
+    () => this.authService.usuarioActual?.()?.perfil === 'administrador',
+  );
+
   salir(): void {
     this.authService.cerrarSesion();
   }

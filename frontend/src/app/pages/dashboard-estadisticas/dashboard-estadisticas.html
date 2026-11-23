@@ -1,0 +1,77 @@
+<section class="stats-container">
+  <header class="stats-header">
+    <div>
+      <h1>Estadísticas</h1>
+      <p class="subtitle">Actividad de publicaciones y comentarios por período</p>
+    </div>
+  </header>
+
+  <div class="filters-card">
+    <div class="date-inputs">
+      <div class="field">
+        <label for="desde">Desde</label>
+        <input id="desde" type="date" [(ngModel)]="desde" />
+      </div>
+      <div class="field">
+        <label for="hasta">Hasta</label>
+        <input id="hasta" type="date" [(ngModel)]="hasta" />
+      </div>
+      <button class="btn-primary-orbit" (click)="cargarEstadisticas()" [disabled]="cargando()">
+        Aplicar
+      </button>
+    </div>
+
+    <div class="quick-ranges">
+      <button type="button" class="btn-chip" (click)="aplicarRangoDias(7)">Últimos 7 días</button>
+      <button type="button" class="btn-chip" (click)="aplicarRangoDias(30)">Últimos 30 días</button>
+      <button type="button" class="btn-chip" (click)="limpiarFiltros()">Todo el historial</button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <div class="kpi-grid">
+    <div class="kpi-card" appResaltarCard>
+      <span class="kpi-label">Publicaciones en el período</span>
+      <strong class="kpi-value">{{ totalPublicaciones() }}</strong>
+    </div>
+    <div class="kpi-card" appResaltarCard="#4361EE">
+      <span class="kpi-label">Comentarios en el período</span>
+      <strong class="kpi-value">{{ totalComentarios() }}</strong>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <article class="chart-card">
+      <h2>Publicaciones por usuario</h2>
+      <div class="canvas-wrapper" [hidden]="sinDatosPubs()">
+        <canvas #canvasPubsUsuario></canvas>
+      </div>
+      @if (sinDatosPubs()) {
+        <p class="empty-state">No hay publicaciones en el rango seleccionado.</p>
+      }
+    </article>
+
+    <article class="chart-card">
+      <h2>Comentarios en el tiempo</h2>
+      <div class="canvas-wrapper" [hidden]="sinDatosTiempo()">
+        <canvas #canvasComentariosTiempo></canvas>
+      </div>
+      @if (sinDatosTiempo()) {
+        <p class="empty-state">No hay comentarios en el rango seleccionado.</p>
+      }
+    </article>
+
+    <article class="chart-card chart-card-wide">
+      <h2>Comentarios por publicación</h2>
+      <div class="canvas-wrapper canvas-doughnut" [hidden]="sinDatosPorPub()">
+        <canvas #canvasComentariosPub></canvas>
+      </div>
+      @if (sinDatosPorPub()) {
+        <p class="empty-state">No hay comentarios por publicación en el rango seleccionado.</p>
+      }
+    </article>
+  </div>
+</section>

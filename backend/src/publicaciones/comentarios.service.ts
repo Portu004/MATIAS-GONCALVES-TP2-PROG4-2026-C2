@@ -87,6 +87,13 @@ export class ComentariosService {
       throw new NotFoundException('Comentario no encontrado');
     }
 
+    const pubActiva = await this.publicacionModel
+      .exists({ _id: comentario.publicacion, activo: true })
+      .exec();
+    if (!pubActiva) {
+      throw new NotFoundException('La publicación ya no está disponible');
+    }
+
     if (comentario.autor.toString() !== usuarioId) {
       throw new ForbiddenException('Solo podés editar tus propios comentarios');
     }
@@ -94,7 +101,11 @@ export class ComentariosService {
     comentario.mensaje = dto.mensaje.trim();
     comentario.modificado = true;
 
+    
+
     const actualizado = await comentario.save();
     return actualizado.populate('autor', 'nombre apellido nombreUsuario imagenPerfilUrl');
+
+    
   }
 }

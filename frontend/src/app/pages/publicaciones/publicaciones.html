@@ -49,6 +49,7 @@
     <app-publicacion-card 
       [post]="post" 
       [usuarioActualId]="usuarioActual?._id"
+      [esAdmin]="esAdmin"
       (like)="toggleLike($event)"
       (eliminar)="eliminar($event)">
     </app-publicacion-card>

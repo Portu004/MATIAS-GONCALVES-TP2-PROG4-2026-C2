@@ -1,0 +1,165 @@
+<section class="dashboard-container">
+  <header class="dashboard-header">
+    <div>
+      <h1>Gestión de Usuarios</h1>
+      <p class="subtitle">Administrá cuentas, roles y accesos de la plataforma</p>
+    </div>
+    <button class="btn-primary-orbit" (click)="mostrarFormulario.set(!mostrarFormulario())">
+      <span class="material-symbols-outlined">
+        {{ mostrarFormulario() ? 'close' : 'person_add' }}
+      </span>
+      {{ mostrarFormulario() ? 'Cancelar' : 'Nuevo usuario' }}
+    </button>
+  </header>
+
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (mostrarFormulario()) {
+    <div class="card-panel form-panel">
+      <h2>Crear nuevo usuario</h2>
+      <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="user-form">
+        <div class="form-grid">
+          <div class="field">
+            <label>Nombre</label>
+            <input type="text" formControlName="nombre" appAutoFocus placeholder="Ej: Matías">
+          </div>
+          <div class="field">
+            <label>Apellido</label>
+            <input type="text" formControlName="apellido" placeholder="Ej: Gonçalves">
+          </div>
+          <div class="field">
+            <label>Correo electrónico</label>
+            <input type="email" formControlName="correo" placeholder="usuario@correo.com">
+          </div>
+          <div class="field">
+            <label>Nombre de usuario</label>
+            <input type="text" formControlName="nombreUsuario" placeholder="ej_usuario">
+          </div>
+          <div class="field">
+            <label>Contraseña (mín. 8, 1 mayúscula y 1 número)</label>
+            <input type="password" formControlName="contrasena">
+          </div>
+          <div class="field">
+            <label>Repetir contraseña</label>
+            <input type="password" formControlName="repetirContrasena">
+            @if (form.errors?.['passwordsMismatch'] && form.get('repetirContrasena')?.touched) {
+              <small class="error-text">Las contraseñas no coinciden</small>
+            }
+          </div>
+          <div class="field">
+            <label>Fecha de nacimiento</label>
+            <input type="date" formControlName="fechaNacimiento">
+          </div>
+          <div class="field">
+            <label>Foto de perfil (opcional)</label>
+            <input type="file" accept="image/*" (change)="onFileSelected($event)">
+          </div>
+        </div>
+
+        <div class="field mt-2">
+          <label>Descripción breve</label>
+          <textarea rows="2" formControlName="descripcionBreve" placeholder="Breve bio del usuario..."></textarea>
+        </div>
+
+        <div class="field mt-2">
+          <label>Perfil</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" formControlName="perfil" value="usuario">
+              <span>Usuario</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" formControlName="perfil" value="administrador">
+              <span>Administrador</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary-orbit" [disabled]="creando()">
+            {{ creando() ? 'Creando...' : 'Crear usuario' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="card-panel">
+    @if (cargando()) {
+      <p class="empty-state">Cargando usuarios...</p>
+    } @else if (usuarios().length === 0) {
+      <p class="empty-state">No hay usuarios registrados.</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Perfil</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of usuarios(); track u._id) {
+              <tr [class.row-inactive]="u.activo === false">
+                <td>
+                  <div class="user-cell">
+                    <img
+                      [src]="u.imagenPerfilUrl || '/android-chrome-192x192.png'"
+                      appImagenFallback
+                      alt="Avatar"
+                      class="avatar"
+                    />
+                    <div>
+                      <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+                      <small>@{{ u.nombreUsuario }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ u.correo }}</td>
+                <td>
+                  <span class="badge" [class.badge-admin]="u.perfil === 'administrador'">
+                    {{ u.perfil | rolUsuario }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [class.badge-active]="u.activo !== false" [class.badge-inactive]="u.activo === false">
+                    {{ u.activo === false ? 'Deshabilitado' : 'Activo' }}
+                  </span>
+                </td>
+                <td>
+                  @if (u._id === usuarioActualId) {
+                    <span class="self-tag">Tu cuenta</span>
+                  } @else if (u.activo === false) {
+                    <button
+                      class="btn-action btn-enable"
+                      [disabled]="procesandoId() === u._id"
+                      (click)="rehabilitar(u)"
+                    >
+                      Rehabilitar
+                    </button>
+                  } @else {
+                    <button
+                      class="btn-action btn-disable"
+                      [disabled]="procesandoId() === u._id"
+                      (click)="deshabilitar(u)"
+                    >
+                      Deshabilitar
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
