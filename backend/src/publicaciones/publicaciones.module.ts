@@ -4,6 +4,8 @@ import { PublicacionesController } from './publicaciones.controller.js';
 import { PublicacionesService } from './publicaciones.service.js';
 import { ComentariosController } from './comentarios.controller.js';
 import { ComentariosService } from './comentarios.service.js';
+import { EstadisticasController } from './estadisticas/estadisticas.controller.js';
+import { EstadisticasService } from './estadisticas/estadisticas.service.js';
 import { Publicacion, PublicacionSchema } from './schemas/publicacion.schema.js';
 import { Comentario, ComentarioSchema } from './schemas/comentario.schema.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
@@ -19,7 +21,7 @@ import { AuthModule } from '../auth/auth.module.js';
       { name: User.name, schema: UserSchema },
     ]),
   ],
-  controllers: [PublicacionesController, ComentariosController],
-  providers: [PublicacionesService, ComentariosService, CloudinaryService],
+  controllers: [PublicacionesController, ComentariosController, EstadisticasController],
+  providers: [PublicacionesService, ComentariosService, EstadisticasService, CloudinaryService],
 })
 export class PublicacionesModule {}

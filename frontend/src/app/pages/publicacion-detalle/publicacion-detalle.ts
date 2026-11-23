@@ -6,10 +6,11 @@ import { PublicacionesService } from '../../services/publicaciones';
 import { ComentariosService } from '../../services/comentarios';
 import { AuthService } from '../../services/auth';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
+import { ImagenFallbackDirective } from '../../directives/imagen-fallback.directive';
 
 @Component({
   selector: 'app-publicacion-detalle',
-  imports: [DatePipe, FormsModule, RouterLink, ConfirmModalComponent],
+  imports: [DatePipe, FormsModule, RouterLink,ImagenFallbackDirective, ConfirmModalComponent],
   templateUrl: './publicacion-detalle.html',
   styleUrl: './publicacion-detalle.scss',
 })
@@ -17,6 +18,7 @@ export class PublicacionDetalleComponent implements OnInit {
   publicacionId = '';
   publicacion: any = null;
   usuarioActual: any = null;
+  esAdmin = false;
   cargando = true;
   errorCarga = '';
 
@@ -55,6 +57,7 @@ export class PublicacionDetalleComponent implements OnInit {
 
   ngOnInit(): void {
     this.usuarioActual = this.authService.usuarioActual();
+    this.esAdmin = this.usuarioActual?.perfil === 'administrador';
     this.publicacionId = this.route.snapshot.paramMap.get('id') || '';
 
     if (!this.publicacionId) {

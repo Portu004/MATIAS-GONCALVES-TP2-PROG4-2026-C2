@@ -14,6 +14,7 @@
         <img
           [src]="publicacion.autor?.imagenPerfilUrl || '/android-chrome-192x192.png'"
           alt="Foto de perfil"
+          appImagenFallback
           class="user-avatar"
         />
         <div class="user-info">
@@ -21,8 +22,8 @@
           <span>&#64;{{ publicacion.autor?.nombreUsuario }} · {{ publicacion.createdAt | date:'short' }}</span>
         </div>
 
-        @if (publicacion.autor?._id === usuarioActual?._id) {
-          <button class="delete-btn" (click)="mostrarModalEliminar = true">
+        @if (publicacion.autor?._id === usuarioActual?._id || esAdmin) {
+          <button class="delete-btn" (click)="mostrarModalEliminar = true" title="Eliminar publicación">
             <span class="material-symbols-outlined">delete</span>
           </button>
         }
@@ -32,7 +33,7 @@
         <h3 class="post-title">{{ publicacion.titulo }}</h3>
         <p>{{ publicacion.descripcion }}</p>
         @if (publicacion.imagenUrl) {
-          <img [src]="publicacion.imagenUrl" alt="Imagen de publicación" class="post-image" />
+          <img [src]="publicacion.imagenUrl" appImagenFallback alt="Imagen de publicación" class="post-image" />
         }
       </div>
 
@@ -88,6 +89,7 @@
           <div class="comment-item">
             <img
               [src]="comentario.autor?.imagenPerfilUrl || '/android-chrome-192x192.png'"
+              appImagenFallback
               alt="Avatar"
               class="comment-avatar"
             />

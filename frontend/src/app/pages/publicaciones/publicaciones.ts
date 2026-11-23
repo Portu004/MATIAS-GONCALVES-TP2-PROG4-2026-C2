@@ -14,6 +14,8 @@ import { AuthService } from '../../services/auth';
 export class Publicaciones implements OnInit {
   publicaciones: any[] = [];
   nuevoTitulo: string = '';
+  errorTitulo = '';
+  errorDescripcion = '';
   nuevaPublicacionTexto: string = '';
   usuarioActual: any;
   archivoSeleccionado: File | null = null;
@@ -27,6 +29,8 @@ export class Publicaciones implements OnInit {
   publicacionAEliminar: string | null = null;
   mensajeError: string | null = null;
 
+  esAdmin = false;
+
   constructor(
     private publicacionesService: PublicacionesService,
     private authService: AuthService,
@@ -39,6 +43,7 @@ export class Publicaciones implements OnInit {
 
   ngOnInit(): void {
     this.usuarioActual = this.authService.usuarioActual();
+    this.esAdmin = this.usuarioActual?.perfil === 'administrador';
     this.cargarPublicaciones();
   }
 
@@ -83,7 +88,20 @@ export class Publicaciones implements OnInit {
   }
 
   publicar() {
-    if (!this.nuevoTitulo.trim() || !this.nuevaPublicacionTexto.trim()) return;
+    this.errorTitulo = '';
+    this.errorDescripcion = '';
+
+    if (!this.nuevoTitulo.trim()) {
+      this.errorTitulo = 'Debés ingresar un título para poder publicar.';
+    }
+
+    if (!this.nuevaPublicacionTexto.trim()) {
+      this.errorDescripcion = 'Debés escribir una descripción para poder publicar.';
+    }
+
+    if (this.errorTitulo || this.errorDescripcion) {
+      return;
+    }
 
     const formData = new FormData();
     formData.append('titulo', this.nuevoTitulo.trim());
@@ -98,12 +116,16 @@ export class Publicaciones implements OnInit {
         this.nuevoTitulo = '';
         this.nuevaPublicacionTexto = '';
         this.archivoSeleccionado = null;
+        this.errorTitulo = '';
+        this.errorDescripcion = '';
         this.offset = 0;
         this.cargarPublicaciones();
       },
       error: (err) => {
         this.mensajeError =
-          err.error?.message || 'No se pudo crear la publicación. Revisá los datos o la imagen.';
+          err?.status === 413
+          ? 'La imagen supera el máximo de 5 MB.'
+          : err.error?.message || 'No se pudo crear la publicación. Revisá los datos o la imagen.';
         this.cdr.detectChanges();
       },
     });

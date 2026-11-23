@@ -1,35 +1,42 @@
-<article class="post-card">
+<article class="post-card" appResaltarCard>
   <div class="post-header">
-    <img [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'" alt="Foto de perfil" class="user-avatar">
+    <img
+      [src]="post.autor.imagenPerfilUrl || '/android-chrome-192x192.png'"
+      appImagenFallback
+      alt="Foto de perfil"
+      class="user-avatar"
+    >
     <div class="user-info">
       <strong>{{ post.autor.nombre }} {{ post.autor.apellido }}</strong>
-      <span>@{{ post.autor.nombreUsuario }} · {{ post.createdAt | date:'short' }}</span>
+      <span>@{{ post.autor.nombreUsuario }} · {{ post.createdAt | tiempoRelativo }}</span>
     </div>
-    
-    @if (post.autor._id === usuarioActualId) {
-      <button class="delete-btn" (click)="onEliminar()">
+
+    @if (post.autor._id === usuarioActualId || esAdmin) {
+      <button class="delete-btn" (click)="onEliminar()" title="Eliminar publicación">
         <span class="material-symbols-outlined">delete</span>
       </button>
     }
   </div>
-  
+
   <div class="post-content" [routerLink]="['/publicaciones', post._id]" style="cursor: pointer;">
     <h5 class="fw-bold mb-1">{{ post.titulo }}</h5>
-    <p>{{ post.descripcion }}</p>
-    
+    <p>{{ post.descripcion | truncarTexto:160 }}</p>
+
     @if (post.imagenUrl) {
-      <img [src]="post.imagenUrl" class="post-image">
+      <img [src]="post.imagenUrl" appImagenFallback class="post-image">
     }
   </div>
-  
+
   <div class="post-footer">
-    <button class="interaction-btn heart-btn" 
-            [class.liked]="post.meGustas.includes(usuarioActualId)"
-            (click)="onLike()">
+    <button
+      class="interaction-btn heart-btn"
+      [class.liked]="post.meGustas.includes(usuarioActualId)"
+      (click)="onLike()"
+    >
       <span class="material-symbols-outlined" [class.filled]="post.meGustas.includes(usuarioActualId)">favorite</span>
       <span>{{ post.cantidadLikes || post.meGustas.length }}</span>
     </button>
-    
+
     <button class="interaction-btn comment-btn" [routerLink]="['/publicaciones', post._id]">
       <span class="material-symbols-outlined">chat_bubble</span>
       <span>Ver comentarios</span>

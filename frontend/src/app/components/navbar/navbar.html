@@ -17,6 +17,21 @@
       </a>
     </li>
 
+    @if (esAdmin()) {
+      <li>
+        <a routerLink="/dashboard/usuarios" routerLinkActive="active">
+          <span class="material-symbols-outlined">group</span>
+          <span class="menu-text">Usuarios</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/estadisticas" routerLinkActive="active">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span class="menu-text">Estadísticas</span>
+        </a>
+      </li>
+    }
+
     @if (tiempoRestante()) {
       <li title="Tiempo restante de sesión">
         <div class="session-timer">

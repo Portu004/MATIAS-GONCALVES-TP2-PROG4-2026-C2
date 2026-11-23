@@ -1,0 +1,275 @@
+<section class="dashboard-container">
+  <header class="dashboard-header">
+    <div>
+      <h1>Gestión de Usuarios</h1>
+      <p class="subtitle">Administrá cuentas, roles y accesos de la plataforma</p>
+    </div>
+    <button class="btn-primary-orbit" (click)="toggleFormulario()">
+      <span class="material-symbols-outlined">
+        {{ mostrarFormulario() ? 'close' : 'person_add' }}
+      </span>
+      {{ mostrarFormulario() ? 'Cancelar' : 'Nuevo usuario' }}
+    </button>
+  </header>
+
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (mostrarFormulario()) {
+    <div class="card-panel form-panel">
+      <h2>Crear nuevo usuario</h2>
+      <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="user-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nombre</label>
+            <input
+              type="text"
+              formControlName="nombre"
+              appAutoFocus
+              placeholder="Ej: Matías"
+              [class.input-error]="campoInvalido('nombre')"
+            >
+            @if (campoInvalido('nombre')) {
+              <small class="error-text">
+                @if (form.get('nombre')?.hasError('required')) {
+                  El nombre es obligatorio.
+                } @else if (form.get('nombre')?.hasError('pattern')) {
+                  Solo se permiten letras (sin números ni símbolos).
+                } @else if (form.get('nombre')?.hasError('minlength')) {
+                  Mínimo 2 caracteres.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Apellido</label>
+            <input
+              type="text"
+              formControlName="apellido"
+              placeholder="Ej: Gonçalves"
+              [class.input-error]="campoInvalido('apellido')"
+            >
+            @if (campoInvalido('apellido')) {
+              <small class="error-text">
+                @if (form.get('apellido')?.hasError('required')) {
+                  El apellido es obligatorio.
+                } @else if (form.get('apellido')?.hasError('pattern')) {
+                  Solo se permiten letras (sin números ni símbolos).
+                } @else if (form.get('apellido')?.hasError('minlength')) {
+                  Mínimo 2 caracteres.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Correo electrónico</label>
+            <input
+              type="email"
+              formControlName="correo"
+              placeholder="usuario@correo.com"
+              [class.input-error]="campoInvalido('correo')"
+            >
+            @if (campoInvalido('correo')) {
+              <small class="error-text">
+                @if (form.get('correo')?.hasError('required')) {
+                  El correo electrónico es obligatorio.
+                } @else {
+                  Ingresá un formato de correo válido (ej: usuario@correo.com).
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Nombre de usuario</label>
+            <input
+              type="text"
+              formControlName="nombreUsuario"
+              placeholder="ej_usuario"
+              [class.input-error]="campoInvalido('nombreUsuario')"
+            >
+            @if (campoInvalido('nombreUsuario')) {
+              <small class="error-text">
+                @if (form.get('nombreUsuario')?.hasError('required')) {
+                  El nombre de usuario es obligatorio.
+                } @else if (form.get('nombreUsuario')?.hasError('minlength')) {
+                  Mínimo 3 caracteres.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Contraseña</label>
+            <input
+              type="password"
+              formControlName="contrasena"
+              [class.input-error]="campoInvalido('contrasena')"
+            >
+            @if (campoInvalido('contrasena')) {
+              <small class="error-text">
+                @if (form.get('contrasena')?.hasError('required')) {
+                  La contraseña es obligatoria.
+                } @else {
+                  Debe tener mínimo 8 caracteres, 1 mayúscula y 1 número.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Repetir contraseña</label>
+            <input
+              type="password"
+              formControlName="repetirContrasena"
+              [class.input-error]="campoInvalido('repetirContrasena') || contrasenasNoCoinciden()"
+            >
+            @if (campoInvalido('repetirContrasena')) {
+              <small class="error-text">Debés repetir la contraseña.</small>
+            } @else if (contrasenasNoCoinciden()) {
+              <small class="error-text">Las contraseñas no coinciden.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Fecha de nacimiento</label>
+            <input
+              type="date"
+              formControlName="fechaNacimiento"
+              [class.input-error]="campoInvalido('fechaNacimiento')"
+            >
+            @if (campoInvalido('fechaNacimiento')) {
+              <small class="error-text">La fecha de nacimiento es obligatoria.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label>Foto de perfil (opcional)</label>
+            <input type="file" accept="image/*" (change)="onFileSelected($event)">
+          </div>
+        </div>
+
+        <div class="field mt-2">
+          <label>Descripción breve</label>
+          <textarea
+            rows="2"
+            formControlName="descripcionBreve"
+            placeholder="Breve bio del usuario..."
+            [class.input-error]="campoInvalido('descripcionBreve')"
+          ></textarea>
+          @if (campoInvalido('descripcionBreve')) {
+            <small class="error-text">
+              @if (form.get('descripcionBreve')?.hasError('required')) {
+                La descripción breve es obligatoria.
+              } @else if (form.get('descripcionBreve')?.hasError('minlength')) {
+                Debe tener al menos 10 caracteres.
+              } @else if (form.get('descripcionBreve')?.hasError('maxlength')) {
+                Máximo 200 caracteres.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="field mt-2">
+          <label>Perfil</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" formControlName="perfil" value="usuario">
+              <span>Usuario</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" formControlName="perfil" value="administrador">
+              <span>Administrador</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary-orbit" [disabled]="creando()">
+            {{ creando() ? 'Creando...' : 'Crear usuario' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="card-panel">
+    @if (cargando()) {
+      <p class="empty-state">Cargando usuarios...</p>
+    } @else if (usuarios().length === 0) {
+      <p class="empty-state">No hay usuarios registrados.</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Perfil</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of usuarios(); track u._id) {
+              <tr [class.row-inactive]="u.activo === false">
+                <td>
+                  <div class="user-cell">
+                    <img
+                      [src]="u.imagenPerfilUrl || '/android-chrome-192x192.png'"
+                      appImagenFallback
+                      alt="Avatar"
+                      class="avatar"
+                    />
+                    <div>
+                      <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+                      <small>@{{ u.nombreUsuario }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ u.correo }}</td>
+                <td>
+                  <span class="badge" [class.badge-admin]="u.perfil === 'administrador'">
+                    {{ u.perfil | rolUsuario }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [class.badge-active]="u.activo !== false" [class.badge-inactive]="u.activo === false">
+                    {{ u.activo === false ? 'Deshabilitado' : 'Activo' }}
+                  </span>
+                </td>
+                <td>
+                  @if (u._id === usuarioActualId) {
+                    <span class="self-tag">Tu cuenta</span>
+                  } @else if (u.activo === false) {
+                    <button
+                      class="btn-action btn-enable"
+                      [disabled]="procesandoId() === u._id"
+                      (click)="rehabilitar(u)"
+                    >
+                      Rehabilitar
+                    </button>
+                  } @else {
+                    <button
+                      class="btn-action btn-disable"
+                      [disabled]="procesandoId() === u._id"
+                      (click)="deshabilitar(u)"
+                    >
+                      Deshabilitar
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

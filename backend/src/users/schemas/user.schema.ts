@@ -32,6 +32,11 @@ export class User {
     // atributo para perfil por defecto "usuario" (modificable a "administrador")
     @Prop({ default: 'usuario', enum: ['usuario', 'administrador'] })
     perfil: string;
+
+    @Prop({ default: true })
+    activo: boolean;
     }
+
+    
 
 export const UserSchema = SchemaFactory.createForClass(User);

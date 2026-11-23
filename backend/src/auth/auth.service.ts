@@ -3,6 +3,7 @@ import {
   UnauthorizedException,
   BadRequestException,
   ConflictException,
+  ForbiddenException
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service.js';
@@ -78,11 +79,17 @@ export class AuthService {
     }
   }
 
-  async login(dto: LoginDto) {
+ async login(dto: LoginDto) {
     const user = await this.usersService.findByUsernameOrEmail(dto.identificador);
 
     if (!user || !(await bcrypt.compare(dto.contrasena, user.contrasena))) {
       throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    if (user.activo === false) {
+      throw new ForbiddenException(
+        'Tu cuenta ha sido deshabilitada. Contactá a un administrador.',
+      );
     }
 
     const { contrasena, ...userSinPassword } = user.toObject();
@@ -99,19 +106,27 @@ export class AuthService {
       throw new UnauthorizedException('Token no proporcionado');
     }
 
+    let payload: any;
     try {
-      const payload = await this.jwtService.verifyAsync(token);
-      const user = await this.usersService.findById(payload.sub);
-
-      if (!user) {
-        throw new UnauthorizedException('Usuario no encontrado');
-      }
-
-      const { contrasena, ...userSinPassword } = user.toObject();
-      return userSinPassword;
+      payload = await this.jwtService.verifyAsync(token);
     } catch {
       throw new UnauthorizedException('Token inválido o expirado');
     }
+
+    const user = await this.usersService.findById(payload.sub);
+
+    if (!user) {
+      throw new UnauthorizedException('Usuario no encontrado');
+    }
+
+    if (user.activo === false) {
+      throw new ForbiddenException(
+        'Tu cuenta ha sido deshabilitada. Contactá a un administrador.',
+      );
+    }
+
+    const { contrasena, ...userSinPassword } = user.toObject();
+    return userSinPassword;
   }
 
   async refrescar(token: string) {
@@ -119,19 +134,32 @@ export class AuthService {
       throw new UnauthorizedException('Token no proporcionado');
     }
 
+    let payload: any;
     try {
-      const payload = await this.jwtService.verifyAsync(token);
-      const nuevoPayload = {
-        sub: payload.sub,
-        correo: payload.correo,
-        nombreUsuario: payload.nombreUsuario,
-        perfil: payload.perfil,
-      };
-
-      const nuevoToken = this.jwtService.sign(nuevoPayload, { expiresIn: '15m' });
-      return { token: nuevoToken };
+      payload = await this.jwtService.verifyAsync(token);
     } catch {
       throw new UnauthorizedException('Token inválido o expirado');
     }
+
+    const user = await this.usersService.findById(payload.sub);
+    if (!user) {
+      throw new UnauthorizedException('Usuario no encontrado');
+    }
+
+    if (user.activo === false) {
+      throw new ForbiddenException(
+        'Tu cuenta ha sido deshabilitada. Contactá a un administrador.',
+      );
+    }
+
+    const nuevoPayload = {
+      sub: user._id.toString(),
+      correo: user.correo,
+      nombreUsuario: user.nombreUsuario,
+      perfil: user.perfil,
+    };
+
+    const nuevoToken = this.jwtService.sign(nuevoPayload, { expiresIn: '15m' });
+    return { token: nuevoToken };
   }
 }

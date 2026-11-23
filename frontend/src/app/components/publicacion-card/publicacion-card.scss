@@ -1,6 +1,7 @@
 .post-card {
   background: white;
   border-radius: 12px;
+  overflow: hidden;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
@@ -60,7 +61,16 @@
     font-size: 1.05rem;
     line-height: 1.5;
     margin-bottom: 1.5rem;
-    
+    min-width: 0;
+
+    h5,
+    p {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: pre-wrap;
+      max-width: 100%;
+    }
+
     .post-image {
       max-width: 100%;
       border-radius: 8px;
@@ -106,3 +116,4 @@
     }
   }
 }
+

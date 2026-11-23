@@ -10,6 +10,7 @@ import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
   imports: [
     UsersModule,
     JwtModule.registerAsync({
+      global:true,
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({

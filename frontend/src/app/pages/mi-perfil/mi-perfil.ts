@@ -4,10 +4,11 @@ import { PublicacionesService } from '../../services/publicaciones';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { AuthService } from '../../services/auth';
 import { RouterLink } from '@angular/router';
+import { TruncarTextoPipe } from '../../pipes/truncar-texto.pipe';
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [DatePipe, ConfirmModalComponent, RouterLink],
+  imports: [DatePipe, ConfirmModalComponent, RouterLink,TruncarTextoPipe],
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.scss',
 })

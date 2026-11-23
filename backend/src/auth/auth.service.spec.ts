@@ -191,6 +191,10 @@ describe('AuthService', () => {
         iat: 1000,
         exp: 1900,
       });
+      usersService.findById.mockResolvedValue({
+        ...mockUserBase,
+        activo: true,
+      });
       jwtService.sign.mockReturnValue('nuevo-token-jwt');
 
       const res = await service.refrescar('token-actual');

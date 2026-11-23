@@ -39,7 +39,11 @@ onSubmit() {
       },
       error: (error) => {
         console.error('Error al iniciar sesión:', error);
-        if (error.status === 429) {
+        if (error.status === 403) {
+          this.mensajeModal =
+            error.error?.message ||
+            'Tu cuenta ha sido deshabilitada. Contactá a un administrador.';
+        } else if (error.status === 429) {
           this.mensajeModal =
             error.error?.message ||
             'Demasiados intentos. Por favor, esperá un minuto antes de volver a intentar.';
@@ -48,7 +52,7 @@ onSubmit() {
         }
         this.mostrarModal = true;
         this.cdr.detectChanges();
-      }
+      },
     });
   }
 
